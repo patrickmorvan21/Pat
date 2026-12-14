@@ -39,6 +39,12 @@
 //   k : open (ouverture ; p : web, icone, appli) · ping (n secondes passées au jeu) · start (partie lancée ; m le mode, a vrais joueurs, b bots, w solo|table) ·
 //       end (partie finie ; w win|lose|quit, n secondes, a vrais joueurs) · table (table créée) · join (table rejointe ; w code|lien|ami)
 // POST /stats/resume  { key, days? }   Patrick seul : les totaux et les courbes (aucune fiche individuelle) → { ok, … }
+// Version 8 (14/12/2026), Patrick, 22 h 51 : « mettre un endroit pour signaler les bugs. Ça peut être dans les paramètres » :
+// POST /bug         { key?, n?, cat, txt, inf, err? }   un signalement écrit dans le jeu (Réglages) → { ok, id }
+//   cat : partie | affichage | son | achat | compte | autre ; txt : 3 à 1000 signes ; inf : la version, le mode, l'appareil… (courts, bornés) ;
+//   err : les dernières erreurs du jeu (5 au plus). 8 signalements par jour au plus pour un même joueur.
+// POST /bugs        { key, st? }          Patrick seul : les 300 derniers signalements, et combien de nouveaux → { ok, n, bugs: [...] }
+// POST /bugs/etat   { key, id, st }       Patrick seul : nouveau | vu | regle → { ok }
 const FIXED = {
   'lt/all': 500000,
   'lt/nuit': 500000, 'lt/riviere': 500000, 'lt/champs': 500000, 'lt/neige': 500000, 'lt/automne': 500000, 'lt/desert': 500000,
@@ -73,6 +79,8 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS fiches (pid TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS vips (pid TEXT PRIMARY KEY, h TEXT NOT NULL, at INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS bugs (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, d TEXT NOT NULL, pid TEXT NOT NULL, n TEXT NOT NULL, cat TEXT NOT NULL, txt TEXT NOT NULL, inf TEXT NOT NULL, err TEXT NOT NULL, st TEXT NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS bugs_pid ON bugs (pid, d)',
 ];
 let ready = false, cache = null;
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(q => db.prepare(q))); ready = true; }
@@ -376,13 +384,52 @@ async function ficheGet(req, db, d) {
   let data = null; try { data = fi ? JSON.parse(fi.data) : null; } catch (e) {}
   return reply(req, { ok: true, ami: Object.assign(pub(o), { st: on ? o.st : 'off', m: on ? o.m : '', ago: Math.max(0, Math.round((Date.now() - o.at) / 1000)) }), fi: data, recs, today });
 }
-const V4 = { '/fiche/save': ficheSave, '/fiche': ficheGet,  '/profil': profGet, '/profil/save': profSave, '/lier/code': linkCode, '/lier/prendre': linkTake, '/vip': vipTry, '/vip/regler': vipSet, '/stat': statIn, '/stats/resume': statOut };
+// ---- version 8: the bug reports, written in the game's settings; Patrick reads them on stats.html
+const BUG_CAT = ['partie', 'affichage', 'son', 'achat', 'compte', 'autre'], BUG_ST = ['nouveau', 'vu', 'regle'], BUG_PER_DAY = 8, BUG_KEEP = 3000;
+const INF_KEY = /^[a-z]{1,4}$/;
+function cleanText(s, max, lines) {
+  const out = Array.from(String(s == null ? '' : s)).filter(ch => { const c = ch.codePointAt(0); if (lines && c === 10) return true; return !(c < 32 || (c >= 127 && c < 160) || (c >= 0x200b && c <= 0x200f) || (c >= 0x202a && c <= 0x202e) || (c >= 0x2060 && c <= 0x206f) || c === 0xfeff); });
+  return out.join('').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+}
+async function bugIn(req, db, d) {
+  const txt = cleanText(d.txt, 1000, true); if (Array.from(txt).length < 3) return no(req, 'txt');
+  const cat = BUG_CAT.includes(d.cat) ? d.cat : 'autre';
+  const key = String(d.key || ''), pid = KEY.test(key) ? await pidOf(key) : '';
+  const src = d.inf && typeof d.inf === 'object' && !Array.isArray(d.inf) ? d.inf : {}, inf = {};
+  for (const k of Object.keys(src).slice(0, 16)) if (INF_KEY.test(k) && (typeof src[k] === 'string' || typeof src[k] === 'number')) inf[k] = cleanText(src[k], k === 'ua' ? 240 : 60);
+  const err = (Array.isArray(d.err) ? d.err : []).slice(0, 5).map(e => cleanText(e, 300)).filter(Boolean);
+  const today = parisDay(); if (await slowed(req, db, today)) return no(req, 'slow', 429);
+  if (pid) { const c = await db.prepare('SELECT COUNT(*) AS n FROM bugs WHERE pid = ?1 AND d = ?2').bind(pid, today).first(); if (c && c.n >= BUG_PER_DAY) return no(req, 'trop', 429); }
+  const r = await db.prepare('INSERT INTO bugs (t, d, pid, n, cat, txt, inf, err, st) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)')
+    .bind(Date.now(), today, pid, d.n ? cleanName(d.n) : '', cat, txt, JSON.stringify(inf), JSON.stringify(err), 'nouveau').run();
+  if (Math.random() < 0.02) await db.prepare("DELETE FROM bugs WHERE st = 'regle' AND id NOT IN (SELECT id FROM bugs ORDER BY id DESC LIMIT ?1)").bind(BUG_KEEP).run();
+  return reply(req, { ok: true, id: r && r.meta ? r.meta.last_row_id : 0 });
+}
+async function bugsOut(req, db, d) {
+  const key = String(d.key || ''); if (!KEY.test(key)) return no(req, 'key');
+  const pid = await pidOf(key); if (!ADMINS.includes(pid)) return no(req, 'admin', 403);
+  const st = BUG_ST.includes(d.st) ? d.st : '';
+  const rs = await db.prepare(`SELECT b.id, b.t, b.pid, b.n, b.cat, b.txt, b.inf, b.err, b.st, p.code FROM bugs b LEFT JOIN players p ON p.pid = b.pid ${st ? 'WHERE b.st = ?1' : ''} ORDER BY b.id DESC LIMIT 300`).bind(...(st ? [st] : [])).all();
+  const c = await db.prepare("SELECT SUM(st = 'nouveau') AS n, COUNT(*) AS all_ FROM bugs").first();
+  const js = v => { try { return JSON.parse(v); } catch (e) { return null; } };
+  return reply(req, { ok: true, n: (c && c.n) || 0, total: (c && c.all_) || 0,
+    bugs: (rs.results || []).map(r => ({ id: r.id, t: r.t, pid: r.pid, code: r.code || '', n: r.n, cat: r.cat, txt: r.txt, inf: js(r.inf) || {}, err: js(r.err) || [], st: r.st })) });
+}
+async function bugsSet(req, db, d) {
+  const key = String(d.key || ''); if (!KEY.test(key)) return no(req, 'key');
+  const pid = await pidOf(key); if (!ADMINS.includes(pid)) return no(req, 'admin', 403);
+  const id = Math.floor(+d.id); if (!(id > 0)) return no(req, 'id');
+  if (!BUG_ST.includes(d.st)) return no(req, 'st');
+  await db.prepare('UPDATE bugs SET st = ?1 WHERE id = ?2').bind(d.st, id).run();
+  return reply(req, { ok: true });
+}
+const V4 = { '/bug': bugIn, '/bugs': bugsOut, '/bugs/etat': bugsSet, '/fiche/save': ficheSave, '/fiche': ficheGet,  '/profil': profGet, '/profil/save': profSave, '/lier/code': linkCode, '/lier/prendre': linkTake, '/vip': vipTry, '/vip/regler': vipSet, '/stat': statIn, '/stats/resume': statOut };
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
-    if (url.pathname === '/' && req.method === 'GET') return reply(req, { ok: true, nom: 'les-joutes', v: 7 });
+    if (url.pathname === '/' && req.method === 'GET') return reply(req, { ok: true, nom: 'les-joutes', v: 8 });
     const AMI = { '/ami': 'me', '/ami/qui': 'qui', '/ami/add': 'add', '/ami/del': 'del' }[url.pathname];
     const F4 = Object.prototype.hasOwnProperty.call(V4, url.pathname) ? V4[url.pathname] : null;
     if (url.pathname !== '/rec' && !AMI && !F4) return no(req, 'path', 404);

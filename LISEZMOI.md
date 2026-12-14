@@ -47,3 +47,8 @@ Seuls le jeu en ligne et l'appli iPhone (`capacitor://localhost`) peuvent le lir
 - Six tableaux de plus : `lt/nuit`, `lt/riviere`, `lt/champs`, `lt/neige`, `lt/automne`, `lt/desert` (plafond 500 000, comme `lt/all`). Le tableau `lt/all` reste en base mais le jeu ne l'affiche plus.
 - Un envoi `POST /rec` accepte jusqu'à 24 records (au lieu de 16), puisqu'il y a maintenant 15 tableaux fixes et 2 défis.
 - Essais : `test/v7.test.mjs` (avec `miniflare@4`).
+
+## Version 8 (14/12/2026) : les signalements de bug
+- `POST /bug` `{ key?, n?, cat, txt, inf, err? }` : un joueur signale un bug depuis les Réglages du jeu. `cat` : partie, affichage, son, achat, compte ou autre ; `txt` : 3 à 1000 signes (les retours à la ligne gardés) ; `inf` : des infos courtes jointes par le jeu (version, mode, appareil, langue…) ; `err` : les 5 dernières erreurs du jeu. 8 signalements par jour au plus pour un même joueur.
+- `POST /bugs` `{ key, st? }` : Patrick seul, les 300 derniers (avec le pseudo et le code ami), et combien sont nouveaux. `POST /bugs/etat` `{ key, id, st }` : nouveau, vu ou regle. La page `stats.html` du site les affiche.
+- Une table de plus : `bugs`. Essais : `test/v8.test.mjs` (16 vérifications). Les anciens essais qui attendent `v: 6` ou `v: 7` sur `GET /` échouent sur ce seul point.
