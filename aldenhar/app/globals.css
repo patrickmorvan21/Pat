@@ -659,6 +659,16 @@ body {
   pointer-events: none;
 }
 
+/* « L'œil volé » : le carré de santé qu'on vient de perdre clignote, puis reste
+   vide. Par paliers, comme tout le reste. */
+.carre-perdu { animation: carre-perdu 0.3s steps(1) 5; }
+@keyframes carre-perdu {
+  0% { background: var(--color-accent); border-color: var(--color-accent); }
+  50% { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .carre-perdu { animation: none; } }
+.anim-reduced .carre-perdu { animation: none !important; }
+
 /* ——— Réglages (Options, Figma 2137:406) ——— */
 /* Taille du texte de narration (petit / normal / grand). Spécificité (0,2,0)
    > la classe utilitaire text-[13px] (0,1,0), donc pas besoin de !important. */

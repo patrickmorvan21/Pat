@@ -10,7 +10,13 @@
 > - l'ancien univers (Landes, Salines) ne guide plus rien.
 >
 > En cas de contradiction avec ce fichier, c'est cette liste qui compte. L'existant n'est pas supprimé.
-> Histoire : « L'œil volé », plan dans `data/oeil-vole/plan.md` (**proposition, en attente d'accord**), images à créer dans `data/oeil-vole/illustrations-a-creer.md`.
+> Histoire : « L'œil volé », plan dans `data/oeil-vole/plan.md` (**validé le 22/12/2026**), images à créer dans `data/oeil-vole/illustrations-a-creer.md`.
+>
+> **Où c'est dans le code** (le début seul est construit, ~5 min) :
+> - la route `/oeil/` (`aldenhar/app/oeil`), les écrans dans `components/oeil/`, **tout le texte dans `lib/oeil/livre.ts`**, la sauvegarde dans `lib/oeil/etat.ts` (clé `pactum-oeil`). L'ancien jeu reste à `/`.
+> - les composants communs aux deux jeux ont été sortis de `Scene`, `Intro`, `Home` et `GameMenu` : `Bandeau`, `Boutons`, `Signature`, `ActeScreen`, `MenuAtomes`, `lib/paliers`. Même dessin, un seul exemplaire.
+> - relire sans navigateur : `node --experimental-strip-types tools/lire_oeil.mjs <dossier> nouvelle`. Paquet autonome à partager : `tools/paquet_oeil.mjs`.
+> - **cinq règles du joueur, pas une de plus** (en tête de `livre.ts`). Une page sans décision n'a pas de bouton (`apres`) : on touche et elle tourne.
 
 Jeu narratif mobile dark fantasy. Philosophie centrale : l'IA **arbitre**, elle n'obéit pas — le joueur est contraint, jamais tout-puissant.
 

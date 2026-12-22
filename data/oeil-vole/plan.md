@@ -1,7 +1,12 @@
 # PACTUM — L'œil volé · plan de l'histoire
 
-**Statut : PROPOSITION du 22/12/2026, en attente de l'accord de Patrick.** Rien n'est construit.
+**Statut : VALIDÉ par Patrick le 22/12/2026.** Le début (§5) est construit, à l'adresse `/oeil/`. La suite ne l'est pas.
 Branche `claude/pactum-livre-oeil-vole`. L'ancien jeu est intact.
+
+**Ce que l'écriture du début a changé au plan** (trouvé par six lecteurs) :
+- **La lampe.** Si l'œil est couvert chaque soir, la vallée n'a jamais été surveillée la nuit, et « première nuit sans surveillance » devient faux. Donc, chaque soir, tu allumes une lampe à la fenêtre pour qu'on le croie éveillé. Ce soir elle s'éteint, et tout le monde le voit.
+- **Les clés.** Si le portier est emmené, le Geôlier garde ses clés à la ceinture : on l'entend venir. À reprendre dans les chapitres suivants.
+- **Le sac répond.** Chacun des trois gestes de la fin reçoit sa réponse avant le carton. Couper net faisait croire à un bug.
 
 ---
 

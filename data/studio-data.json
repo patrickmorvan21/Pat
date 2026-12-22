@@ -47,8 +47,8 @@
   "petit-tribunal",
   "meute-grise-1"
  ],
- "genere": "2026-09-26T17:59:50Z",
- "commit": "5db6f24",
+ "genere": "2026-12-22T10:24:17Z",
+ "commit": "53497d0",
  "zones": [
   {
    "id": "landes",
@@ -13653,14 +13653,6 @@
    "racine": "gamin_murets"
   },
   {
-   "fichier": "monstre_geryon.png",
-   "hash": "5c3ce062",
-   "taille": 160500,
-   "recent": false,
-   "groupe": "autre",
-   "racine": "geryon"
-  },
-  {
    "fichier": "monstre_grand_temoin_v3_a.png",
    "hash": "3bc6805c",
    "taille": 19988,
@@ -13739,14 +13731,6 @@
    "recent": false,
    "groupe": "brancher",
    "racine": "hesitant_3"
-  },
-  {
-   "fichier": "monstre_homme_guerite_c.png",
-   "hash": "a2a2a658",
-   "taille": 3891,
-   "recent": false,
-   "groupe": "autre",
-   "racine": "homme_guerite"
   },
   {
    "fichier": "monstre_juge_de_cendre_c.png",
@@ -14565,14 +14549,6 @@
    "racine": "hameau_accueil_cloche"
   },
   {
-   "fichier": "scene_hameau_accueil_depart_a.png",
-   "hash": "9b4ee237",
-   "taille": 14249,
-   "recent": false,
-   "groupe": "autre",
-   "racine": "hameau_accueil_depart"
-  },
-  {
    "fichier": "scene_hameau_accueil_enfant_c.png",
    "hash": "83d9cfac",
    "taille": 16876,
@@ -15107,14 +15083,6 @@
    "recent": false,
    "groupe": "autre",
    "racine": "salines_tour_de_l_ecluse"
-  },
-  {
-   "fichier": "scene_tour_escalier_vers_rien_b.png",
-   "hash": "e404f4e6",
-   "taille": 8038,
-   "recent": false,
-   "groupe": "brancher",
-   "racine": "tour_escalier_vers_rien"
   },
   {
    "fichier": "scene_tour_meurtriere_sud_a.png",
@@ -16589,10 +16557,10 @@
   "scenes": 168,
   "pointsInteret": 0,
   "choix": 508,
-  "illustrations": 540,
+  "illustrations": 541,
   "sansImage": 0,
   "imagesIntrouvables": 0,
-  "reserve": 236,
+  "reserve": 232,
   "reliques": 10,
   "faits": 3,
   "perceptions": 21,
