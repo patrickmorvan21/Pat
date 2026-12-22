@@ -117,29 +117,19 @@ export default function PageLivre({
     zone.current?.scrollTo({ top: zone.current.scrollHeight });
   }, [lecture, choisir]);
 
-  /** Un seul geste : finir d'écrire, puis passer à la suite. */
-  function avancer() {
-    if (ecrit) setLecture((l) => ({ ...l, actif: blocs.length }));
-    else if (!dernier)
-      setLecture((l) => ({ ...l, ecran: l.ecran + 1, actif: prochain(ecrans[l.ecran + 1]?.blocs ?? [], 0) }));
-    else if (page.apres) prendre(page.apres);
-  }
-
-  const occupe = Boolean(jet || geste || menu);
-  useEffect(() => {
-    if (occupe) return;
-    function touche(e: KeyboardEvent) {
-      if (e.key !== "ArrowRight" && e.key !== " " && e.key !== "Enter") return;
-      if ((e.target as HTMLElement).tagName === "BUTTON") return;
-      e.preventDefault();
-      avancer();
-    }
-    window.addEventListener("keydown", touche);
-    return () => window.removeEventListener("keydown", touche);
-  });
-
   const attente = useRef<number | null>(null);
   useEffect(() => () => window.clearTimeout(attente.current ?? undefined), []);
+
+  // Les boutons naissent sous le doigt qui vient de finir le texte. Un second
+  // toucher trop rapide choisirait à la place du joueur : on l'ignore.
+  const nes = useRef(0);
+  useEffect(() => {
+    if (choisir) nes.current = performance.now();
+  }, [choisir, tour]);
+
+  function choisirBouton(c: Choix) {
+    if (performance.now() - nes.current > 350) prendre(c);
+  }
 
   function prendre(c: Choix) {
     if (pris) return;
@@ -164,23 +154,51 @@ export default function PageLivre({
     }
   }
 
+  /** Un seul geste : finir d'écrire, puis passer à la suite. */
+  function avancer() {
+    if (ecrit) setLecture((l) => ({ ...l, actif: blocs.length }));
+    else if (!dernier)
+      setLecture((l) => ({ ...l, ecran: l.ecran + 1, actif: prochain(ecrans[l.ecran + 1]?.blocs ?? [], 0) }));
+    else if (page.apres) prendre(page.apres);
+  }
+
+  const occupe = Boolean(jet || geste || menu);
+  useEffect(() => {
+    if (occupe) return;
+    function touche(e: KeyboardEvent) {
+      if (e.key !== "ArrowRight" && e.key !== " " && e.key !== "Enter") return;
+      if ((e.target as HTMLElement).tagName === "BUTTON") return;
+      e.preventDefault();
+      avancer();
+    }
+    window.addEventListener("keydown", touche);
+    return () => window.removeEventListener("keydown", touche);
+  });
+
   function fermerMenu() {
     setMenu(null);
     if (pris?.carte && pris.va) onTourner(pris.id, pris.va, false);
   }
 
+  const relu = useRef(false);
   function finGeste() {
-    if (!pris?.geste || geste === "joue" || !geste) return;
+    if (!relu.current || !pris?.geste || geste === "joue" || !geste) return;
+    relu.current = false;
     onTourner(pris.id, geste === "tenu" ? pris.geste.tenu : pris.geste.rate, geste === "rate");
   }
 
   return (
     <div className="absolute inset-0 flex flex-col" data-page={page.id}>
       <Sante valeur={partie.sante} blesse={blesse} />
-      <BoutonMenu onClick={() => setMenu("carte")} />
+      {/* Fermé pendant le dé et le geste : ils écoutent tout l'écran, et un
+          toucher dans le menu les jouerait par-dessous. */}
+      <BoutonMenu onClick={() => !occupe && !pris && setMenu("carte")} />
 
       <div
-        onPointerDown={avancer}
+        // ⚠️ Un clic, jamais un appui : au doigt, l'appui ferait naître les
+        // boutons sous le doigt, et le relever en prendrait un sans qu'il ait
+        // été lu.
+        onClick={avancer}
         className={`flex min-h-0 flex-1 flex-col ${occupe ? "pointer-events-none" : ""}`}
       >
         <div key={image} className="image-swap illustration-frame relative shrink-0 overflow-hidden">
@@ -248,7 +266,7 @@ export default function PageLivre({
               marque={c.marque}
               selected={pris?.id === c.id}
               erosion={usure(partie.sante)}
-              onSelect={prendre}
+              onSelect={choisirBouton}
             />
           ))}
         </div>
@@ -266,10 +284,15 @@ export default function PageLivre({
       {geste && (
         <div
           className="absolute inset-0 z-[45] flex touch-none flex-col items-center justify-center bg-[var(--color-bg)]"
-          // ⚠️ Un nouvel APPUI, jamais un clic : quand le geste réussit, le doigt
-          // est encore posé, et le relever compterait comme un clic. Le verdict
-          // passerait sans être lu.
-          onPointerDown={finGeste}
+          // ⚠️ Quand le geste réussit, le doigt est encore posé : le relever
+          // fait un clic. On n'écoute donc que le clic dont l'APPUI a eu lieu
+          // après le verdict, sinon il passerait sans être lu.
+          onPointerDown={() => {
+            relu.current = geste !== "joue";
+          }}
+          onClick={finGeste}
+          onContextMenu={(e) => e.preventDefault()}
+          style={{ userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
         >
           <VisageDansLeNoir onResult={(tenu) => setGeste(tenu ? "tenu" : "rate")} />
           {geste !== "joue" && (
@@ -296,7 +319,14 @@ export default function PageLivre({
       )}
 
       {menu && (
-        <MenuLivre partie={partie} depart={menu} onFermer={fermerMenu} onRecommencer={onRecommencer} />
+        <MenuLivre
+          partie={partie}
+          // La carte qu'on ouvre en partant montre déjà l'étape suivante.
+          ici={PAGES[(pris?.carte && pris.va?.vers) || page.id].lieu}
+          depart={menu}
+          onFermer={fermerMenu}
+          onRecommencer={onRecommencer}
+        />
       )}
     </div>
   );

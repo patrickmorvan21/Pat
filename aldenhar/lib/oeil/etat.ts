@@ -13,6 +13,7 @@ export const SANTE_MAX = 5;
 
 /** Les objets portés. Quatre ou cinq dans tout le livre, chacun avec un usage. */
 export type IdObjet = "oeil" | "pacte";
+const OBJETS_CONNUS: IdObjet[] = ["oeil", "pacte"];
 
 /** Ce que le joueur a fait et que la suite se rappelle. Oui ou non, rien d'autre. */
 export type Fait =
@@ -64,7 +65,26 @@ export function chargerPartie(connue: (id: string) => boolean): Partie | null {
     if (!brut) return null;
     const p = JSON.parse(brut) as Partial<Partie>;
     if (!p.page || !connue(p.page)) return null;
-    return { ...nouvellePartie(p.signature ?? null), ...p } as Partie;
+    // On ne reprend que ce qu'on sait relire : un champ abîmé, ou un objet
+    // disparu depuis, ferait planter l'écran à chaque ouverture.
+    const objet = (o: unknown) => OBJETS_CONNUS.includes(o as IdObjet);
+    const liste = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+    const sante = Number(p.sante);
+    return {
+      page: p.page,
+      suite: liste<Bloc>(p.suite).filter(
+        (b) =>
+          b?.dit === "coupe" ||
+          (b?.dit === "objet" && objet(b.objet)) ||
+          ((b?.dit === "recit" || b?.dit === "voix") && typeof b.texte === "string"),
+      ),
+      cartonVu: p.cartonVu === true && p.page !== "fin",
+      sante: Number.isFinite(sante) ? Math.max(0, Math.min(SANTE_MAX, Math.round(sante))) : SANTE_MAX,
+      objets: liste<IdObjet>(p.objets).filter(objet),
+      faits: liste<Fait>(p.faits).filter((f) => typeof f === "string"),
+      signature: typeof p.signature === "string" ? p.signature : null,
+      dernierChoix: typeof p.dernierChoix === "string" ? p.dernierChoix : null,
+    };
   } catch {
     return null;
   }

@@ -224,7 +224,9 @@ export function initAnalytics(opts: { stats: boolean }): void {
   // on remet son identifiant AVANT tout autre événement.
   try {
     const enCours = window.localStorage.getItem(RUN_KEY);
+    // Sinon on retire celui qui traînerait (le livre `/oeil/` pose le sien).
     if (enCours) registerProps({ run_id: enCours });
+    else sdk()?.unregister("run_id");
   } catch {}
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {

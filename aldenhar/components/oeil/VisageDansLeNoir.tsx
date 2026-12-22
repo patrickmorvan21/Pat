@@ -70,18 +70,26 @@ export default function VisageDansLeNoir({ onResult }: { onResult: (tenu: boolea
     const px = g.createImageData(GL, GH);
 
     let debut = 0;
+    /** Le doigt suivi. Un second doigt ne compte pas. */
+    let doigt = -1;
     let fini = false;
     let battement = 0;
 
     function appui(e: PointerEvent) {
-      if (fini) return;
+      if (fini || debut) return;
       e.preventDefault();
+      doigt = e.pointerId;
       debut = performance.now();
       battement = debut;
       haptic(8);
     }
-    function lache() {
-      if (fini || !debut) return;
+    /** Un appel, une notification : le système reprend le doigt. On recommence,
+        ça ne coûte jamais rien. */
+    function interrompu(e: PointerEvent) {
+      if (e.pointerId === doigt) debut = 0;
+    }
+    function lache(e: PointerEvent) {
+      if (fini || !debut || e.pointerId !== doigt) return;
       const tenu = performance.now() - debut;
       debut = 0;
       if (tenu < ESSAI) return;
@@ -131,12 +139,12 @@ export default function VisageDansLeNoir({ onResult }: { onResult: (tenu: boolea
     const cible = cv.parentElement ?? cv;
     cible.addEventListener("pointerdown", appui);
     window.addEventListener("pointerup", lache);
-    window.addEventListener("pointercancel", lache);
+    window.addEventListener("pointercancel", interrompu);
     return () => {
       window.clearInterval(horloge);
       cible.removeEventListener("pointerdown", appui);
       window.removeEventListener("pointerup", lache);
-      window.removeEventListener("pointercancel", lache);
+      window.removeEventListener("pointercancel", interrompu);
     };
   }, []);
 

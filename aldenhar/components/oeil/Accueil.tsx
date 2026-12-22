@@ -20,10 +20,12 @@ export default function Accueil({
   onReprendre: () => void;
 }) {
   const [options, setOptions] = useState(false);
+  // Un petit téléphone : le Geôlier se tasse, les boutons restent à l'écran.
+  const [court] = useState(() => window.innerHeight < 720);
   const vole = partie?.objets.includes("oeil");
   return (
     <div className="absolute inset-0 flex flex-col">
-      <HeroGeolier />
+      <HeroGeolier height={court ? 232 : undefined} />
       <div className="flex flex-1 flex-col items-center px-[24px] pt-[34px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="PACTUM" src={assetUrl("assets/pactum_logo.png")} className="block w-[197px] select-none" />

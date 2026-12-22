@@ -13,7 +13,7 @@ import VoilePixels, { useVoile } from "@/components/VoilePixels";
 import Accueil from "@/components/oeil/Accueil";
 import PageLivre from "@/components/oeil/PageLivre";
 import PagePacte from "@/components/oeil/PagePacte";
-import { initAnalytics, track } from "@/lib/analytics";
+import { initAnalytics, registerEcran, registerProps, track } from "@/lib/analytics";
 import {
   chargerPartie,
   effacerPartie,
@@ -38,10 +38,15 @@ export default function Livre() {
   useEffect(() => {
     applySettingsToDom();
     initAnalytics({ stats: loadSettings().stats });
+    // Le livre ne se compte pas dans une partie de l'ancien jeu.
+    registerProps({ run_id: `oeil-${Math.random().toString(36).slice(2, 10)}` });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- miroir du localStorage, une seule fois au montage (illisible au rendu statique)
     setPartie(chargerPartie(pageConnue));
     setPhase("accueil");
   }, []);
+
+  const ecran = phase === "jeu" && partie ? partie.page : phase;
+  useEffect(() => registerEcran(`oeil/${ecran}`), [ecran]);
 
   const poser = useCallback((p: Partie) => {
     setPartie(p);

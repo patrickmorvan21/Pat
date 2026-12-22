@@ -11,17 +11,20 @@ import { BoutonNav } from "@/components/NavIcons";
 import OptionsLivre from "@/components/oeil/OptionsLivre";
 import { assetUrl } from "@/lib/assets";
 import type { IdObjet, Partie } from "@/lib/oeil/etat";
-import { BUT, LIEUX, OBJETS, PACTE, PAGES } from "@/lib/oeil/livre";
+import { BUT, LIEUX, OBJETS, PACTE } from "@/lib/oeil/livre";
 
 export type Onglet = "carte" | "objets" | "options";
 
 export default function MenuLivre({
   partie,
+  ici,
   depart,
   onFermer,
   onRecommencer,
 }: {
   partie: Partie;
+  /** Index du lieu où l'on se tient (`LIEUX`). */
+  ici: number;
   depart: Onglet;
   onFermer: () => void;
   onRecommencer: () => void;
@@ -41,7 +44,7 @@ export default function MenuLivre({
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-[24px]">
         {onglet === "carte" ? (
-          <Carte partie={partie} />
+          <Carte partie={partie} ici={ici} />
         ) : onglet === "objets" ? (
           <Objets partie={partie} />
         ) : (
@@ -57,8 +60,7 @@ export default function MenuLivre({
 /** Un tronçon de route : quelques pixels décalés, jamais un trait droit. */
 const ECARTS = [0, 1, 0, -1, 0, 1, 1, 0, -1];
 
-function Carte({ partie }: { partie: Partie }) {
-  const ici = PAGES[partie.page].lieu;
+function Carte({ partie, ici }: { partie: Partie; ici: number }) {
   // Tant qu'on est dans la tour, il y est aussi. Après, il suit de loin.
   const lui = 0;
   const vole = partie.objets.includes("oeil");

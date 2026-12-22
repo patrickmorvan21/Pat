@@ -117,12 +117,13 @@ export const OBJETS: Record<
   oeil: {
     nom: "L'œil du Geôlier",
     image: "assets/objet_salines_oeil_cristallin_a_a.png",
-    // « Toi non plus » dit l'autre moitié de la règle sans l'expliquer.
-    carte: "Tant que tu serres le poing, il ne voit rien. Toi non plus.",
+    // La règle entière, une fois, juste avant qu'elle serve. Quatre lecteurs
+    // sur six n'en avaient compris que la moitié.
+    carte: "Poing fermé, il est aveugle. Main ouverte, vous voyez tous les deux.",
     fiche: (p) =>
       p.faits.includes("oeil-ouvert")
         ? "Si tu ouvres la main, tu vois ce qu'on te cache. Le Geôlier le voit aussi. La Porte ne s'ouvre que devant cet œil."
-        : "Tant que tu serres le poing, il ne voit rien. Toi non plus. La Porte ne s'ouvre que devant cet œil.",
+        : "Poing fermé, il est aveugle. Main ouverte, vous voyez tous les deux. La Porte ne s'ouvre que devant cet œil.",
   },
   pacte: {
     nom: "Ton pacte",
@@ -170,7 +171,7 @@ export const PAGES: Record<IdPage, Page> = {
         label: "Lui parler de Maud",
         va: {
           blocs: [
-            r("« Ma sœur m'attend ce soir, derrière la Porte. »"),
+            r("« Ma sœur m'attend ce soir. »"),
             v("Qu'elle attende. Les gens attendent très bien, je les regarde faire."),
           ],
           vers: "main",
@@ -196,7 +197,9 @@ export const PAGES: Record<IdPage, Page> = {
       ),
       r("Son souffle ralentit. Il dort."),
       coupe,
-      r("Maud t'attend cette nuit, derrière la Porte. Elle l'a promis il y a sept ans. Une nuit, pas deux."),
+      r(
+        "Maud t'attend cette nuit, derrière la Porte. Elle l'a promis il y a sept ans. Demain matin, elle croira que tu ne viens plus.",
+      ),
       r("La Porte ne s'ouvre que devant cet œil."),
       r("Tu le sens rouler contre ta paume."),
     ],
@@ -232,7 +235,7 @@ export const PAGES: Record<IdPage, Page> = {
       r("« Qui a éteint ? »"),
       r("Le Geôlier se lève. En sept ans, tu ne l'as jamais vu debout. Sa tête touche le plafond."),
       r(
-        "Il tend les mains devant lui. La lampe tombe et s'éteint. Maintenant, tu n'y vois pas plus que lui. Il écoute.",
+        "Il tend les mains devant lui et renverse la lampe. Cette fois, il fait vraiment noir. Il écoute.",
       ),
     ],
     choix: [
@@ -324,29 +327,25 @@ export const PAGES: Record<IdPage, Page> = {
     image: "assets/scene_tour_escalier_vers_rien_c_a.png",
     blocs: () => [
       r(
-        "Tu ouvres la main. Par l'œil, tu vois tout, comme en plein jour. Trois marches manquent. La quatrième est solide. Tout en bas, un vieux portier cache un baluchon sous son tabouret.",
+        "Tu ouvres la main. Par l'œil, tu vois tout, comme en plein jour. Trois marches manquent. La quatrième est solide. Tout en bas, un baluchon est caché sous un tabouret.",
       ),
       v("Là."),
-      r("Au-dessus de toi, il ne cherche plus. Ses pas viennent droit sur toi. Tu refermes les doigts."),
+      r("Au-dessus de toi, il ne cherche plus. Ses pas viennent droit sur toi."),
     ],
-    choix: [
-      {
-        id: "sauter-vu",
-        label: "Sauter sur la quatrième",
-        marque: "DÉ",
-        de: {
-          seuil: () => 2,
-          tenu: {
-            blocs: [r("La quatrième marche tient. Derrière toi, la pierre craque sous son poids.")],
-            vers: "portier",
-          },
-          rate: {
-            blocs: [r("La marche tient, mais ta cheville se tord. Derrière toi, la pierre craque sous son poids.")],
-            vers: "portier",
-          },
-        },
+    // Pas de dé : ouvrir la main, c'est savoir à coup sûr. Le prix est ailleurs.
+    choix: [],
+    apres: {
+      id: "suite",
+      label: "",
+      va: {
+        blocs: [
+          r(
+            "Tu refermes les doigts et tu sautes. La quatrième marche tient. Derrière toi, la pierre craque. Il arrive.",
+          ),
+        ],
+        vers: "portier",
       },
-    ],
+    },
   },
 
   portier: {
@@ -355,18 +354,18 @@ export const PAGES: Record<IdPage, Page> = {
     image: "assets/monstre_veilleur_a.png",
     blocs: (p) => [
       r(
-        "En bas, un vieux portier garde la porte, une lanterne à ses pieds. Il ouvre aux autres depuis quarante ans. Lui, il est resté.",
+        "En bas, un vieux portier garde la porte de la tour, une lanterne à ses pieds. Il est là depuis quarante ans. Il ne l'a jamais passée.",
       ),
       p.faits.includes("oeil-ouvert")
         ? r("Tu fixes son baluchon. « Il est prêt depuis le premier jour », dit-il.")
         : r("Du pied, il pousse un baluchon sous son tabouret. « Il est prêt depuis le premier jour », dit-il."),
       coupe,
-      r("Il regarde ton poing fermé. Il a compris. « Ouvre la main. Je veux qu'il me voie partir. »"),
-      r("« C'est vous qu'il va poursuivre. »"),
+      r("Il regarde ton poing fermé. Il a compris. « Ouvre la main, souffle-t-il. Je veux qu'il me voie partir. »"),
+      r("« C'est vous qu'il va poursuivre », dis-tu tout bas."),
       r("« Oui. Et pas toi. »"),
       proche(p)
-        ? r("Une barre bloque la porte. Il faut être deux pour la lever. Derrière toi, les pas sont déjà en bas de l'escalier.")
-        : r("Une barre bloque la porte. Il faut être deux pour la lever. Les pas sont encore loin au-dessus."),
+        ? r("Une barre bloque la porte. Elle est devenue trop lourde pour lui. Derrière toi, les pas sont tout près.")
+        : r("Une barre bloque la porte. Elle est devenue trop lourde pour lui. Le Geôlier est encore loin au-dessus."),
     ],
     choix: [
       {
@@ -421,15 +420,16 @@ export const PAGES: Record<IdPage, Page> = {
     blocs: () => [
       r("Tu ouvres la main. À travers la toile du baluchon, tu vois une paire de souliers neufs."),
       r(
-        "Vous levez la barre à deux, sans vous cacher. Le portier prend son baluchon et sort par le milieu de la porte, la tête haute.",
+        "Tu gardes l'œil entre deux doigts et vous levez la barre, sans vous cacher. Le portier prend son baluchon et sort par le milieu de la porte, la tête haute.",
       ),
       v("Toi aussi, portier ?"),
+      r("Dans l'escalier, les pas se sont arrêtés."),
       coupe,
       r(
-        "Tu refermes les doigts et tu te colles au mur. Le portier part à l'opposé de la Porte, en faisant sonner ses clés. Le Geôlier passe à trois pas de toi sans ralentir. Il suit les clés.",
+        "Tu refermes les doigts et tu te colles au mur. Le portier descend vers les champs en faisant sonner ses clés. Le Geôlier passe à trois pas de toi sans ralentir. Il suit les clés.",
       ),
       r(
-        "Tu pars de l'autre côté. Loin derrière toi, les clés s'arrêtent de sonner. Puis elles reprennent, au rythme d'un pas plus lourd.",
+        "Tu pars de l'autre côté, par la route. Loin derrière toi, les clés s'arrêtent de sonner. Puis elles reprennent, au rythme d'un pas plus lourd.",
       ),
     ],
     choix: [],
@@ -442,12 +442,15 @@ export const PAGES: Record<IdPage, Page> = {
     image: TOUR,
     blocs: () => [
       { dit: "coupe", image: TOUR },
-      r("La lune est derrière la tour. Tout en haut, la fenêtre est noire. C'est la première fois."),
+      r(
+        "Plus haut sur la route, tu te retournes. La lune est derrière la tour. La fenêtre est noire. C'est la première fois.",
+      ),
       r("Dans la vallée, un volet s'ouvre, puis un autre, puis toute une rue. Les gens lèvent la tête vers la tour."),
-      r("Devant toi, une seule route. Elle monte jusqu'à la Porte."),
+      r("Devant toi, la route monte jusqu'à la Porte."),
     ],
     choix: [],
-    // On touche, et la carte s'ouvre : c'est là qu'on la découvre.
+    // On touche, et la carte s'ouvre : c'est là qu'on la découvre. Elle tient
+    // lieu de carton de chapitre, un toucher de moins en pleine fuite.
     apres: { id: "suite", label: "", carte: true, va: { blocs: [], vers: "village" } },
   },
 
@@ -455,22 +458,21 @@ export const PAGES: Record<IdPage, Page> = {
     id: "village",
     lieu: 1,
     image: "assets/scene_hameau_accueil_cloche_c_f.png",
-    carton: { eyebrow: "• CHAPITRE 2 •", title: "Le village", sous: "Personne ne dort" },
     blocs: (p) => [
       r(
-        "Plus de lampe à la tour : ce soir, personne ne se croit surveillé. Quelqu'un sonne la cloche, pour le plaisir. Deux voisines s'embrassent au milieu de la rue. À son balcon, une vieille dame insulte la tour, très poliment.",
+        "Au village, personne ne dort. La tour est éteinte : l'œil ne regarde plus. Quelqu'un sonne la cloche, pour le plaisir. Deux voisines s'embrassent au milieu de la rue. À son balcon, une vieille dame insulte la tour, très poliment.",
       ),
       r("Devant le four, une boulangère attelle une charrette pleine de sacs. Elle voit ton poing serré."),
       p.faits.includes("portier-emmene")
-        ? r("« On a entendu les clés du portier, puis plus rien. Ne reste pas là. Je vais vers la Porte. Monte. Mais ne touche pas aux sacs. »")
-        : r("« Le portier est passé en courant, des souliers neufs à la main. Moi, je vais vers la Porte. Monte. Mais ne touche pas aux sacs. »"),
+        ? r("« On a entendu les clés du portier, mais ce n'était pas son pas. Ne reste pas là. Je vais vers la Porte. Monte. Mais ne touche pas aux sacs. »")
+        : r("« Le portier est passé en courant, des souliers neufs aux pieds. Moi, je vais vers la Porte. Monte. Mais ne touche pas aux sacs. »"),
     ],
     choix: [
       { id: "monter", label: "Monter dans la charrette", va: { blocs: [], vers: "sac" } },
       {
         id: "demander-sacs",
         label: "Demander ce qu'il y a dedans",
-        va: { blocs: [r("« De la farine. » Elle se met devant. Tu montes.")], vers: "sac" },
+        va: { blocs: [r("« De la farine. » Elle se met devant les sacs. Tu montes.")], vers: "sac" },
       },
     ],
   },
@@ -481,9 +483,8 @@ export const PAGES: Record<IdPage, Page> = {
     image: CHARRETTE,
     blocs: (p) => [
       r(
-        p.faits.includes("portier-emmene")
-          ? "La charrette démarre. Loin derrière, le Geôlier suit le bruit des roues. À chaque pas, les clés du portier sonnent à sa ceinture."
-          : "La charrette démarre. Loin derrière, le Geôlier suit le bruit des roues.",
+        "La charrette sort du village. Derrière vous, la cloche s'arrête net. Le Geôlier est dans la rue. Il suit le bruit des roues." +
+          (p.faits.includes("portier-emmene") ? " À chaque pas, les clés du portier sonnent à sa ceinture." : ""),
       ),
       r("Contre ton genou, un des sacs bouge."),
       r("Sans se retourner, la boulangère tend le bras et pose la main dessus, tout doucement. Le sac se calme."),
@@ -499,7 +500,7 @@ export const PAGES: Record<IdPage, Page> = {
               "Tu ouvres la main. À travers la toile, tu vois un enfant. Il a de la farine jusque dans les cils et un doigt sur la bouche.",
             ),
             v("Vous êtes trois."),
-            r("Derrière vous, les pas se mettent à courir."),
+            r("Tu refermes les doigts. Trop tard : derrière vous, les pas se mettent à courir."),
           ],
           vers: "charrette",
           faits: ["oeil-ouvert"],
@@ -523,8 +524,8 @@ export const PAGES: Record<IdPage, Page> = {
         va: {
           blocs: [
             r("Tu regardes la route. Au bout d'un moment, la boulangère dit : « Merci. » Elle ne dit pas de quoi."),
-            r("Dans le sac, quelqu'un éternue."),
-            r("Derrière vous, les pas s'arrêtent. Il a entendu."),
+            r("Dans le sac, quelqu'un éternue. La boulangère fouette le cheval pour couvrir le bruit."),
+            r("Derrière vous, les pas accélèrent aussi."),
           ],
           vers: "charrette",
         },

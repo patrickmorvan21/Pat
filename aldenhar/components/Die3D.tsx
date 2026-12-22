@@ -550,6 +550,8 @@ export default function Die3D({ request, onComplete }: Props) {
       hint.classList.remove("hidden");
       verdict.classList.remove("show");
       revealRing();
+      // Relue à chaque armement : les Options ont pu la remettre à zéro.
+      helpPref = loadHelpPref();
       syncHelp();
       syncGeste(true);
     };
