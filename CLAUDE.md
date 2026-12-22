@@ -1,5 +1,17 @@
 # ALDENHAR — Contexte projet (pour Claude Code)
 
+> ## ⚠️ NOUVELLE DIRECTION (22/12/2026) — elle prime sur tout ce qui suit
+>
+> Sur la branche `claude/pactum-livre-oeil-vole`, PACTUM est repensé en vrai livre dont on est le héros. **Décidé par Patrick :**
+> - une seule grande quête écrite de A à Z, plus de petites parties ; pas de permadeath ; pas de classe au début ;
+> - toujours accessibles : une carte simple, la santé visible, un dé, quelques objets ;
+> - supprimés : états, sceaux, reliques, besace, codex, soupçon ;
+> - le design ne change pas (écrans, composants, couleurs, typos, style d'illustration) : ni décor 3D, ni nouvelle interface ;
+> - l'ancien univers (Landes, Salines) ne guide plus rien.
+>
+> En cas de contradiction avec ce fichier, c'est cette liste qui compte. L'existant n'est pas supprimé.
+> Histoire : « L'œil volé », plan dans `data/oeil-vole/plan.md` (**proposition, en attente d'accord**), images à créer dans `data/oeil-vole/illustrations-a-creer.md`.
+
 Jeu narratif mobile dark fantasy. Philosophie centrale : l'IA **arbitre**, elle n'obéit pas — le joueur est contraint, jamais tout-puissant.
 
 Ce fichier condense les décisions déjà verrouillées côté design (prises avec Claude Chat). Il ne remplace pas une lecture du code existant, mais évite de redemander à chaque session ce qui est déjà tranché. À tenir à jour manuellement après chaque décision structurante.
