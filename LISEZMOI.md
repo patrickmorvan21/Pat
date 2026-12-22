@@ -52,3 +52,8 @@ Seuls le jeu en ligne et l'appli iPhone (`capacitor://localhost`) peuvent le lir
 - `POST /bug` `{ key?, n?, cat, txt, inf, err? }` : un joueur signale un bug depuis les Réglages du jeu. `cat` : partie, affichage, son, achat, compte ou autre ; `txt` : 3 à 1000 signes (les retours à la ligne gardés) ; `inf` : des infos courtes jointes par le jeu (version, mode, appareil, langue…) ; `err` : les 5 dernières erreurs du jeu. 8 signalements par jour au plus pour un même joueur.
 - `POST /bugs` `{ key, st? }` : Patrick seul, les 300 derniers (avec le pseudo et le code ami), et combien sont nouveaux. `POST /bugs/etat` `{ key, id, st }` : nouveau, vu ou regle. La page `stats.html` du site les affiche.
 - Une table de plus : `bugs`. Essais : `test/v8.test.mjs` (16 vérifications). Les anciens essais qui attendent `v: 6` ou `v: 7` sur `GET /` échouent sur ce seul point.
+
+## Version 9 (22/12/2026) : les records des nouveaux terrains
+- Dix tableaux de plus : `lt/lande`, `lt/mine`, `lt/lac`, `lt/echecs`, `lt/dragon`, `lt/nuages`, `lt/champi`, `lt/minev`, `farm/lande`, `farm/mine`. Rien ne change dans la base : les tableaux sont des lignes de `records`.
+- Un envoi `POST /rec` accepte jusqu'à 40 records (au lieu de 24) : il y a 25 tableaux fixes et 2 défis.
+- Essais : `test/v9.test.mjs` (avec `miniflare@4`).
