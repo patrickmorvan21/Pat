@@ -27,6 +27,13 @@ import manifest from "@/lib/assets-manifest.json";
 const HASHES = manifest as Record<string, string>;
 
 /**
+ * La racine du site (« /Pat/aldenhar/ » en ligne, « / » en local), posée par
+ * `next.config.ts`. Sans elle, un chemin relatif servi depuis un sous-dossier
+ * (`/oeil/`) chercherait ses images dans `/oeil/assets/`.
+ */
+const RACINE = process.env.NEXT_PUBLIC_RACINE ?? "";
+
+/**
  * `assets/scene_x.png` → `assets/scene_x.png?v=a3f2b9c1`
  *
  * Un chemin inconnu du manifeste (asset ajouté sans regénérer, ou URL déjà
@@ -34,12 +41,12 @@ const HASHES = manifest as Record<string, string>;
  * qu'une image cassée.
  */
 export function assetUrl(chemin: string): string {
-  if (!chemin || chemin.startsWith("data:") || chemin.startsWith("http")) return chemin;
+  if (!chemin || chemin.startsWith("data:") || chemin.startsWith("http") || chemin.startsWith("/")) return chemin;
   const [nu, requete] = chemin.split("?");
   if (requete) return chemin; // déjà versionné par l'appelant
   const nom = nu.split("/").pop() ?? "";
   const h = HASHES[nom];
-  return h ? `${nu}?v=${h}` : chemin;
+  return RACINE + (h ? `${nu}?v=${h}` : chemin);
 }
 
 /**

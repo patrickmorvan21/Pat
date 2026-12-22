@@ -98,15 +98,20 @@ function makeBites(seedStr: string, erosion: number): Bite[] {
   return bites;
 }
 
-export default function ChoiceButton({
+/** Ce que le bouton lit d'un choix — rien d'autre, pour qu'un autre livre
+    puisse s'en servir avec ses propres choix. */
+type ChoixAffichable = Pick<Choice, "id" | "label" | "risky" | "locked">;
+
+export default function ChoiceButton<T extends ChoixAffichable>({
   choice,
   selected,
   raised,
   erosion = 0,
   unlocked = false,
+  marque,
   onSelect,
 }: {
-  choice: Choice;
+  choice: T;
   selected: boolean;
   /** Pendant le lancer de dé : le choix cliqué passe au-dessus du voile. */
   raised?: boolean;
@@ -115,10 +120,13 @@ export default function ChoiceButton({
   /** Verrou OUVERT pour ce héros (stat suffisante, ou relique passe-verrou) :
       le choix se présente comme jouable — promesse n°2 du 4/08. */
   unlocked?: boolean;
-  onSelect: (choice: Choice) => void;
+  /** Le mot orange de droite, quand ce n'est pas une stat (« L'œil volé » :
+      DÉ ou ŒIL). */
+  marque?: string;
+  onSelect: (choice: T) => void;
 }) {
   const locked = Boolean(choice.locked) && !unlocked;
-  const tag = choice.risky?.stat ?? choice.locked?.stat;
+  const tag = marque ?? choice.risky?.stat ?? choice.locked?.stat;
   const bites = useMemo(
     () => makeBites(choice.id + choice.label, erosion),
     [choice.id, choice.label, erosion]

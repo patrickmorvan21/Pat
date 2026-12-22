@@ -10,25 +10,18 @@
 
 import type { Condition, Faits } from "./faits";
 import { evalue, present, radical } from "./faits";
+import { SEUIL_CRITIQUE, TIER_WORDS, resolveTier, tierIsFail, type Outcome, type Outcomes, type ResolutionTier } from "./paliers";
 import { TRAVERSEE_LANDES } from "./traversees";
 import { assetExiste } from "./assets";
 import { SALINES_ENVIRONNEMENTS } from "./zones-salines";
 import { retourApplicable, type Instantane, type Laisse, type MemoireCond, type Retour } from "./memoire";
 
+/** Les paliers du dé vivent dans `lib/paliers.ts` (22/12) : le livre « L'œil volé »
+    lance le même dé sans charger les scènes de l'ancien jeu. */
+export { SEUIL_CRITIQUE, TIER_WORDS, resolveTier, tierIsFail };
+export type { Outcome, Outcomes, ResolutionTier };
+
 export type Stat = "COURAGE" | "RUSE" | "INSTINCT" | "EMPATHIE";
-
-export type Outcome = {
-  word: string;
-  fail: boolean;
-  text: string;
-};
-
-export type Outcomes = {
-  critSuccess: Outcome;
-  success: Outcome;
-  fail: Outcome;
-  critFail: Outcome;
-};
 
 export type Choice = {
   id: string;
@@ -1103,33 +1096,6 @@ export type Scene = {
   remplace?: { scene: string; si: Condition };
 };
 
-/**
- * Résolution graduée à 5 paliers (journal Notion 13/07) — remplace le binaire
- * réussite/échec partout. Calculée sur la MARGE (jet effectif − seuil), sauf
- * les naturels qui transcendent tout :
- *  - Destin (20 naturel) : événement épique + récompense Besace rare/légendaire
- *  - Malédiction (1 naturel) : événement négatif marquant, indépendant du seuil
- * Toujours raconté en prose + mot de verdict — jamais un chiffre affiché.
- */
-export type ResolutionTier =
-  | "destin"
-  | "eclatante"
-  | "reussite"
-  | "justesse"
-  | "echec"
-  | "critique"
-  | "malediction";
-
-export const TIER_WORDS: Record<ResolutionTier, string> = {
-  destin: "DESTIN",
-  eclatante: "RÉUSSITE ÉCLATANTE",
-  reussite: "RÉUSSITE",
-  justesse: "DE JUSTESSE",
-  echec: "ÉCHEC",
-  critique: "FUNESTE",
-  malediction: "MALÉDICTION",
-};
-
 /* ═══ LE DÉ DEVIENT UN PARI (26/09, feu vert Patrick) ═══════════════════════
    Mesuré sur la réplique : un jet réussissait ~44 % du temps (seuil effectif
    moyen ~12, modificateur ~0 avant la Révélation) et un échec coûtait 0,32 à
@@ -1146,7 +1112,6 @@ export const TIER_WORDS: Record<ResolutionTier, string> = {
        recule, c'est tout.
    Miroirs dans tools/pactum.py. */
 export const RECALAGE_DE = 2;
-export const SEUIL_CRITIQUE = -8;
 
 /** L'ÉLAN : ce qu'une réussite rend au corps. Rien sur un échec ni sur une
     réussite « de justesse » (on passe, on ne gagne rien). */
@@ -1164,21 +1129,6 @@ export function elanSante(tier: ResolutionTier): number {
 export const LIGNES_ACCULE = 2;
 export const LIGNE_ACCULE =
   "Cette fois, pas de détour. Ce qui est devant toi ne se contourne pas : il faudra le tenter.";
-
-export function resolveTier(natural: number, effective: number, threshold: number): ResolutionTier {
-  if (natural === 20) return "destin";
-  if (natural === 1) return "malediction";
-  const margin = effective - threshold;
-  if (margin >= 5) return "eclatante";
-  if (margin >= 2) return "reussite";
-  if (margin >= 0) return "justesse";
-  if (margin > SEUIL_CRITIQUE) return "echec";
-  return "critique";
-}
-
-export function tierIsFail(tier: ResolutionTier): boolean {
-  return tier === "echec" || tier === "critique" || tier === "malediction";
-}
 
 /** Nature d'un jet — voir le commentaire de `Choice.nature`. */
 export type NatureJet = "physique" | "social" | "exploration" | "surnaturel";

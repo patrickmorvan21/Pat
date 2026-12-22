@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { resolveTier, TIER_WORDS, tierIsFail, type Outcome, type Outcomes, type ResolutionTier } from "@/lib/scene-data";
+import { resolveTier, TIER_WORDS, tierIsFail, type Outcome, type Outcomes, type ResolutionTier } from "@/lib/paliers";
 import { animReduced, haptic, CLES_AIDES } from "@/lib/settings";
 
 /**
@@ -46,6 +46,11 @@ export type RollRequest = {
    * devrait pas exister, et le Geôlier le dira à l'écran suivant.
    */
   impossible?: boolean;
+  /**
+   * Mots de verdict propres à l'appelant (« L'œil volé », 22/12) : ce livre-là
+   * n'a que deux issues, donc trois mots suffisent. Absent = les sept mots.
+   */
+  mots?: Partial<Record<ResolutionTier, string>>;
 };
 
 type Props = {
@@ -889,7 +894,7 @@ export default function Die3D({ request, onComplete }: Props) {
       }
 
       // Mot de verdict par palier — la nuance se lit, jamais en chiffre.
-      vWord!.textContent = TIER_WORDS[tier];
+      vWord!.textContent = requestRef.current?.mots?.[tier] ?? TIER_WORDS[tier];
       vWord!.className =
         "word " +
         (tier === "malediction" || tier === "critique"

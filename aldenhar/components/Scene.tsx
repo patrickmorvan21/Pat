@@ -139,6 +139,8 @@ import { traverseeGuidee, demoPhase, demoRouteRestante } from "@/lib/demo";
 import { lireLeGeste, nourrir, peutSeDessiner, statsDepuisTendances, type ProfilRun } from "@/lib/profil";
 import RubReveal from "@/components/minigames/engines/RubReveal";
 import HoldSteady from "@/components/minigames/engines/HoldSteady";
+import { BoutonMenu } from "@/components/Boutons";
+import { BandeauGeolier, CarteObtenu } from "@/components/Bandeau";
 import GlyphTrace from "@/components/minigames/engines/GlyphTrace";
 import TimingTap from "@/components/minigames/engines/TimingTap";
 import SlowSwipe from "@/components/minigames/engines/SlowSwipe";
@@ -150,7 +152,7 @@ import { forcerPiste, playMusic } from "@/lib/audio";
 import { loadSettings, CLES_AIDES, haptic } from "@/lib/settings";
 import { track, registerEcran, registerGeste } from "@/lib/analytics";
 import { hasBesaceRoom, landesLoot, landesLootSlot, normalizeItem, passiveMod, recompenseDestinQuiTient, usageEnMots, LANDES_OBJETS, RARITY_LABEL, type BesaceItem, type BesaceRarity } from "@/lib/besace";
-import { assetUrl, assetSrc, assetCss, assetExiste } from "@/lib/assets";
+import { assetUrl, assetSrc, assetExiste } from "@/lib/assets";
 import {
   bloodDebtFor,
   buildRegistre,
@@ -6348,16 +6350,7 @@ export default function Scene() {
             affiche l'id de la scène et celui de l'image courante, pour repérer
             une image incohérente en JOUANT, sans fouiller le JSON. Réglage
             caché : rien ne l'annonce, et il ne survit pas au rechargement. */}
-        <button
-          type="button"
-          aria-label="Menu"
-          onClick={onMenuTap}
-          className="absolute top-[calc(env(safe-area-inset-top,0px)+11px)] right-[10px] z-[5] grid size-[32px] cursor-pointer grid-cols-3 place-items-center border border-solid border-[var(--color-ink)] bg-[var(--color-bg)]/80 p-[8px]"
-        >
-          {Array.from({ length: 9 }).map((_, i) => (
-            <span key={i} className="block size-[1.6px] bg-[var(--color-ink)]" />
-          ))}
-        </button>
+        <BoutonMenu onClick={onMenuTap} />
 
         {/* Mode debug : id de scène + id d'image, en petit dans un coin. */}
         {debug && (
@@ -7517,40 +7510,7 @@ function FeedItem({
     }
     case "jailer":
       return (
-        <div
-          // `shrink-0` : le bandeau est un enfant de la zone de texte, elle-même
-          // en flex-column contrainte. À trois boutons il tenait ses 87 px ;
-          // dès qu'« Observer les alentours » en affichait cinq, la zone se
-          // resserrait et il tombait à une ligne, puis tranchait la narration
-          // en plein mot (panel 10/08, captures à l'appui). Un `min-height` ne
-          // suffit pas ici : c'est la compression du conteneur qu'il faut
-          // refuser. C'est le TEXTE qui défile, jamais le Geôlier qu'on rogne.
-          className={`scene-enter jailer-banner mx-[-17px] mb-[18px] mt-[15px] relative flex min-h-[87px] shrink-0 items-center overflow-hidden bg-[var(--color-accent)] pl-[122px] pr-[20px] py-[16px] ${
-            typed ? "jailer-speaking" : ""
-          }`}
-        >
-          <span
-            className="jailer-fringe jailer-fringe-top"
-            style={{ backgroundImage: assetCss("assets/frange_geolier.svg") }}
-            aria-hidden
-          />
-          <span
-            className="jailer-fringe jailer-fringe-bottom"
-            style={{ backgroundImage: assetCss("assets/frange_geolier.svg") }}
-            aria-hidden
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            alt=""
-            src={assetUrl("assets/geolier_portrait.png")}
-            className="pointer-events-none absolute top-0 left-0 z-0 h-full w-auto"
-            style={{ imageRendering: "pixelated" }}
-          />
-          {/* Bloc démon : texte 11px, interligne 120 % (retour Patrick 22/07). */}
-          <p className="relative z-[1] font-mono text-[11px] font-bold leading-[1.2] text-[var(--color-bg)]">
-            <TypedText text={entry.text} typed={typed} skip={skip} msPerChar={42} onDone={onDone} />
-          </p>
-        </div>
+        <BandeauGeolier text={entry.text} typed={typed} skip={skip} onDone={onDone} />
       );
     case "narration":
       return (
@@ -7627,38 +7587,12 @@ function FeedItem({
          ⚠️ La carte dit ce que l'objet FAIT (`usage`), pas ce qu'il EST — la
          saveur vit dans la fiche d'inventaire, où le popup renvoie. */
       return (
-        <div className="scene-enter obtenu-carte mx-[-2px] mb-[18px]">
-          <span className="obtenu-vignette">
-            {entry.icone ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={assetUrl(entry.icone)} alt="" />
-            ) : null}
-          </span>
-          <span className="obtenu-corps">
-            <span className="obtenu-tete">
-              <span className="obtenu-titre">
-                {/* Glyphe « ↓ » de la maquette : traits nets, aucun arrondi
-                    — même grammaire que les icônes de navigation. */}
-                <svg
-                  aria-hidden
-                  className="obtenu-fleche"
-                  viewBox="0 0 13 13"
-                  width="13"
-                  height="13"
-                  fill="currentColor"
-                >
-                  <rect x="6" y="1" width="1" height="6" />
-                  <path d="M3 6h7l-3.5 4z" />
-                  <rect x="2" y="11" width="9" height="1" />
-                </svg>
-                OBTENU
-              </span>
-              <span className={`obtenu-tag obtenu-tag-${entry.rarete ?? "commun"}`}>{entry.rarity}</span>
-            </span>
-            <span className="obtenu-nom">{entry.name}</span>
-            <span className="obtenu-quoi">{entry.usage || entry.flavor}</span>
-          </span>
-        </div>
+        <CarteObtenu
+          icone={entry.icone}
+          nom={entry.name}
+          quoi={entry.usage || entry.flavor}
+          tag={{ texte: entry.rarity, rarete: entry.rarete }}
+        />
       );
     case "registre":
       return (
