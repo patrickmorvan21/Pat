@@ -51,6 +51,7 @@ const FIXED = {
   'lt/lande': 500000, 'lt/mine': 500000, 'lt/lac': 500000, 'lt/echecs': 500000, 'lt/dragon': 500000, 'lt/nuages': 500000, 'lt/champi': 500000, 'lt/minev': 500000,
   'gem/sablier': 20000000, 'gem/croix': 20000000, 'gem/lacets': 20000000, 'gem/etoile': 20000000,
   'farm/trefle': 50000000, 'farm/peigne': 50000000, 'farm/escargot': 50000000, 'farm/dunes': 50000000, 'farm/lande': 50000000, 'farm/mine': 50000000,
+  'farm/lac': 50000000, 'farm/echecs': 50000000, 'farm/dragon': 50000000, 'farm/nuages': 50000000, 'farm/champi': 50000000,
 };
 const DEFI_CAP = 50000000;
 const HOUSES = ['cerf', 'ours', 'griffon', 'renard'];
@@ -430,7 +431,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
-    if (url.pathname === '/' && req.method === 'GET') return reply(req, { ok: true, nom: 'les-joutes', v: 9 });
+    if (url.pathname === '/' && req.method === 'GET') return reply(req, { ok: true, nom: 'les-joutes', v: 10 });
     const AMI = { '/ami': 'me', '/ami/qui': 'qui', '/ami/add': 'add', '/ami/del': 'del' }[url.pathname];
     const F4 = Object.prototype.hasOwnProperty.call(V4, url.pathname) ? V4[url.pathname] : null;
     if (url.pathname !== '/rec' && !AMI && !F4) return no(req, 'path', 404);

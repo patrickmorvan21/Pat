@@ -57,3 +57,7 @@ Seuls le jeu en ligne et l'appli iPhone (`capacitor://localhost`) peuvent le lir
 - Dix tableaux de plus : `lt/lande`, `lt/mine`, `lt/lac`, `lt/echecs`, `lt/dragon`, `lt/nuages`, `lt/champi`, `lt/minev`, `farm/lande`, `farm/mine`. Rien ne change dans la base : les tableaux sont des lignes de `records`.
 - Un envoi `POST /rec` accepte jusqu'à 40 records (au lieu de 24) : il y a 25 tableaux fixes et 2 défis.
 - Essais : `test/v9.test.mjs` (avec `miniflare@4`).
+
+## Version 10 (22/12/2026) : les records des cinq nouvelles fermes
+- Cinq tableaux de plus : `farm/lac`, `farm/echecs`, `farm/dragon`, `farm/nuages`, `farm/champi`. Rien ne change dans la base.
+- 30 tableaux fixes et 2 défis : un envoi (40 records au plus) les contient tous. Essais : `test/v10.test.mjs` (avec `miniflare@4`).
