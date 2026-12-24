@@ -45,6 +45,11 @@
 //   err : les dernières erreurs du jeu (5 au plus). 8 signalements par jour au plus pour un même joueur.
 // POST /bugs        { key, st? }          Patrick seul : les 300 derniers signalements, et combien de nouveaux → { ok, n, bugs: [...] }
 // POST /bugs/etat   { key, id, st }       Patrick seul : nouveau | vu | regle → { ok }
+// Version 11 (24/12/2026), Patrick, 22 h 53, sur le journal technique des parties entre amis (sans pseudos, effacé au bout de quelques jours) : « je veux bien que tu le rajoutes » :
+// POST /journal     { sid, c, r, v, p, ev: [[t, k, x], …] }   une table de la Foire vue d'un téléphone → { ok }
+//   sid : tiré au hasard à chaque ouverture ; c : le code de la table ; r : h (hôte) ou i (invité) ; v : la version ; p : l'appareil (« iPhone 18.2 Safari ») ;
+//   ev : t (ms depuis l'ouverture), k (quoi), x (un nombre ou quelques mots). Aucun pseudo, aucune clé. Gardé 7 jours.
+// POST /journaux    { key }   Patrick seul : les 400 derniers envois → { ok, L: [...] }
 const FIXED = {
   'lt/all': 500000,
   'lt/nuit': 500000, 'lt/riviere': 500000, 'lt/champs': 500000, 'lt/neige': 500000, 'lt/automne': 500000, 'lt/desert': 500000,
@@ -83,6 +88,8 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS bugs (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, d TEXT NOT NULL, pid TEXT NOT NULL, n TEXT NOT NULL, cat TEXT NOT NULL, txt TEXT NOT NULL, inf TEXT NOT NULL, err TEXT NOT NULL, st TEXT NOT NULL)',
   'CREATE INDEX IF NOT EXISTS bugs_pid ON bugs (pid, d)',
+  'CREATE TABLE IF NOT EXISTS jr (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, sid TEXT NOT NULL, c TEXT NOT NULL, r TEXT NOT NULL, v INTEGER NOT NULL, p TEXT NOT NULL, ev TEXT NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS jr_t ON jr (t)',
 ];
 let ready = false, cache = null;
 async function setup(db) { if (ready) return; await db.batch(SCHEMA.map(q => db.prepare(q))); ready = true; }
@@ -425,13 +432,33 @@ async function bugsSet(req, db, d) {
   await db.prepare('UPDATE bugs SET st = ?1 WHERE id = ?2').bind(d.st, id).run();
   return reply(req, { ok: true });
 }
-const V4 = { '/bug': bugIn, '/bugs': bugsOut, '/bugs/etat': bugsSet, '/fiche/save': ficheSave, '/fiche': ficheGet,  '/profil': profGet, '/profil/save': profSave, '/lier/code': linkCode, '/lier/prendre': linkTake, '/vip': vipTry, '/vip/regler': vipSet, '/stat': statIn, '/stats/resume': statOut };
+// ---- version 11: the technical log of the friends' tables (La Foire): times and errors only
+const JR_KEEP = 7 * 86400000, JR_MAX = 9000;
+async function jrIn(req, db, d) {
+  const sid = String(d.sid || ''), c = String(d.c || '').toLowerCase(); if (!/^[a-z0-9]{8,16}$/.test(sid) || !ROOM.test(c)) return no(req, 'id');
+  const ev = (Array.isArray(d.ev) ? d.ev : []).slice(0, 80).filter(e => Array.isArray(e) && /^[a-z]{1,12}$/.test(e[1])).map(e => [clamp(e[0], 0, 1e9), e[1], typeof e[2] === 'number' && Number.isFinite(e[2]) ? Math.round(e[2]) : cleanText(e[2], 300)]);
+  if (!ev.length) return no(req, 'ev');
+  let js = JSON.stringify(ev); while (js.length > JR_MAX) { ev.pop(); js = JSON.stringify(ev); }
+  if (await slowed(req, db, parisDay())) return no(req, 'slow', 429);
+  const now = Date.now();
+  await db.prepare('INSERT INTO jr (t, sid, c, r, v, p, ev) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(now, sid, c, d.r === 'h' ? 'h' : 'i', clamp(d.v, 0, 99999), cleanText(d.p, 40), js).run();
+  if (Math.random() < 0.05) await db.prepare('DELETE FROM jr WHERE t < ?1').bind(now - JR_KEEP).run();
+  return reply(req, { ok: true });
+}
+async function jrOut(req, db, d) {
+  const key = String(d.key || ''); if (!KEY.test(key)) return no(req, 'key');
+  if (!ADMINS.includes(await pidOf(key))) return no(req, 'admin', 403);
+  const now = Date.now(); await db.prepare('DELETE FROM jr WHERE t < ?1').bind(now - JR_KEEP).run();
+  const rs = await db.prepare('SELECT id, t, sid, c, r, v, p, ev FROM jr ORDER BY id DESC LIMIT 400').all();
+  return reply(req, { ok: true, L: (rs.results || []).map(x => Object.assign(x, { ev: JSON.parse(x.ev) })) });
+}
+const V4 = { '/journal': jrIn, '/journaux': jrOut, '/bug': bugIn, '/bugs': bugsOut, '/bugs/etat': bugsSet, '/fiche/save': ficheSave, '/fiche': ficheGet,  '/profil': profGet, '/profil/save': profSave, '/lier/code': linkCode, '/lier/prendre': linkTake, '/vip': vipTry, '/vip/regler': vipSet, '/stat': statIn, '/stats/resume': statOut };
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
-    if (url.pathname === '/' && req.method === 'GET') return reply(req, { ok: true, nom: 'les-joutes', v: 10 });
+    if (url.pathname === '/' && req.method === 'GET') return reply(req, { ok: true, nom: 'les-joutes', v: 11 });
     const AMI = { '/ami': 'me', '/ami/qui': 'qui', '/ami/add': 'add', '/ami/del': 'del' }[url.pathname];
     const F4 = Object.prototype.hasOwnProperty.call(V4, url.pathname) ? V4[url.pathname] : null;
     if (url.pathname !== '/rec' && !AMI && !F4) return no(req, 'path', 404);

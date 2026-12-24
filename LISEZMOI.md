@@ -61,3 +61,8 @@ Seuls le jeu en ligne et l'appli iPhone (`capacitor://localhost`) peuvent le lir
 ## Version 10 (22/12/2026) : les records des cinq nouvelles fermes
 - Cinq tableaux de plus : `farm/lac`, `farm/echecs`, `farm/dragon`, `farm/nuages`, `farm/champi`. Rien ne change dans la base.
 - 30 tableaux fixes et 2 défis : un envoi (40 records au plus) les contient tous. Essais : `test/v10.test.mjs` (avec `miniflare@4`).
+
+## Version 11 (24/12/2026) : le journal technique des parties entre amis
+- `POST /journal` `{ sid, c, r, v, p, ev }` : pendant une table de la Foire, chaque téléphone envoie des temps et des erreurs (téléchargement, connexion, coupures, délais, boutons en panne). `sid` est tiré au hasard à chaque ouverture ; ni pseudo, ni clé, ni profil. Gardé 7 jours.
+- `POST /journaux` `{ key }` : Patrick seul, les 400 derniers envois. La page `stats.html` du site les affiche, table par table.
+- Une table de plus : `jr`. Essais : `test/v11.test.mjs`.
