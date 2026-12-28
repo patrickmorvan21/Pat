@@ -1,5 +1,6 @@
-/* La clé d'Apple, sans jamais l'afficher. Trois usages, tous lancés par GitHub :
+/* La clé d'Apple, sans jamais l'afficher. Quatre usages, tous lancés par GitHub :
    - node outils/apple.mjs ouvrir : dit, avant de réserver un Mac, si les quatre secrets sont là et si la clé ouvre bien la fiche du jeu ;
+   - node outils/apple.mjs icloud : autorise iCloud pour l'identifiant du jeu, si ce n'est pas déjà fait ;
    - node outils/apple.mjs ranger <fichier> : écrit la clé au propre, même si une ligne a sauté en la copiant ;
    - node outils/apple.mjs attendre <numéro> : suit la version envoyée jusqu'à ce qu'elle soit prête dans TestFlight. */
 import {createPrivateKey,sign} from 'node:crypto';
@@ -22,8 +23,8 @@ function jeton(){
  const corps=b({alg:'ES256',kid:ASC_KEY_ID.trim(),typ:'JWT'})+'.'+b({iss:ASC_ISSUER_ID.trim(),iat:t-30,exp:t+900,aud:'appstoreconnect-v1'});
  return corps+'.'+sign('sha256',Buffer.from(corps),{key:propre(),dsaEncoding:'ieee-p1363'}).toString('base64url');
 }
-async function lire(chemin){
- const r=await fetch(API+chemin,{headers:{Authorization:'Bearer '+jeton()}}),j=await r.json().catch(()=>({}));
+async function lire(chemin,envoi){
+ const r=await fetch(API+chemin,{method:envoi?'POST':'GET',headers:{Authorization:'Bearer '+jeton(),...(envoi&&{'Content-Type':'application/json'})},body:envoi&&JSON.stringify(envoi)}),j=await r.json().catch(()=>({}));
  if(!r.ok)throw Object.assign(Error(`Apple répond ${r.status} : ${(j.errors||[]).map(e=>e.detail||e.title).join(' ; ').slice(0,400)||'sans explication'}`),{code:r.status});
  return j;
 }
@@ -39,6 +40,12 @@ if(quoi==='ouvrir'){
  if(manque.length){dire('notice','Clé',`Rien n'est envoyé à Apple : il manque ${manque.join(', ')}.`);sortie('pretes','non')}
  else try{const a=await fiche();dire('notice','Clé',`La clé ouvre bien la fiche « ${a.attributes.name} ».`);sortie('pretes','oui')}
  catch(e){dire('error','Clé',e.message);sortie('pretes','non');process.exitCode=1}
+}else if(quoi==='icloud'){
+ const id=((await lire(`bundleIds?filter[identifier]=${APPLI}&limit=20`)).data||[]).find(d=>d.attributes.identifier===APPLI);
+ if(!id)throw Error(`L'identifiant ${APPLI} n'est pas visible avec cette clé.`);
+ const la=((await lire(`bundleIds/${id.id}/bundleIdCapabilities`)).data||[]).some(c=>c.attributes.capabilityType==='ICLOUD');
+ if(!la)await lire('bundleIdCapabilities',{data:{type:'bundleIdCapabilities',attributes:{capabilityType:'ICLOUD',settings:[{key:'ICLOUD_VERSION',options:[{key:'XCODE_6'}]}]},relationships:{bundleId:{data:{type:'bundleIds',id:id.id}}}}});
+ dire('notice','iCloud',la?`iCloud était déjà autorisé pour ${APPLI}.`:`iCloud est maintenant autorisé pour ${APPLI}.`);
 }else if(quoi==='ranger'){
  writeFileSync(x,propre(),{mode:0o600});
 }else if(quoi==='attendre'){
@@ -51,4 +58,4 @@ if(quoi==='ouvrir'){
   if(Date.now()>fin){dire('warning','TestFlight',`La version 1.0 (${x}) est encore chez Apple (${e}).`);break}
   await new Promise(r=>setTimeout(r,3e4));
  }
-}else{console.error('ouvrir, ranger ou attendre');process.exitCode=2}
+}else{console.error('ouvrir, icloud, ranger ou attendre');process.exitCode=2}

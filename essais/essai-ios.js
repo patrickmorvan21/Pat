@@ -13,6 +13,7 @@ const etape=async(n,f)=>{try{const r=await f();dire(n,Object.assign({t:Math.roun
  await etape('moteur',async()=>({agent:navigator.userAgent,sur:isSecureContext,sceau:!!(window.crypto&&crypto.subtle),session:navigator.audioSession&&navigator.audioSession.type,vibre:!!navigator.vibrate,lettres:document.fonts.check('20px "Donjon Titre"'),adresse:location.href,version:[PORTEUR.v,PORTEUR.n],coque:[U.coque.appli,U.coque.posee]}));
  await etape('neuf',async()=>{let r=null;try{const q=await fetch('https://patrickmorvan21.github.io/Pat/donjon/version.json',{cache:'no-store'});r=[q.status,(await q.text()).slice(0,40)]}catch(e){r=String(e)}return{site:r}});
  await etape('reserve',async()=>{await PORTEUR.natif('Preferences','set',{key:'essai',value:'oui'});const a=await PORTEUR.natif('Preferences','get',{key:'essai'});await PORTEUR.natif('Haptics','impact',{style:'LIGHT'});await PORTEUR.natif('Donjon','veille',{allume:true});return{lu:a&&a.value}});
+ await etape('icloud',async()=>{const ecrit=await PORTEUR.natif('Donjon','nuageEcrire',{cle:'essai',valeur:'é'.repeat(70000)}),a=await PORTEUR.natif('Donjon','nuageLire',{});await PORTEUR.natif('Donjon','nuageEcrire',{cle:'essai',valeur:''});const b=await PORTEUR.natif('Donjon','nuageLire',{});return{ecrit,lu:(a.valeurs.essai||'').length,efface:!('essai' in b.valeurs),allume:a.allume}});
  await att(9000);
  await etape('partie',async()=>{U.remplacer(JSON.parse(PARTIE_ESSAI));await att(400);while(U.pleinOuvert())U.actes.finPlein();U.S.tm.raid=1e9;return{monstres:U.S.mons.length,or:Math.floor(U.S.or)}});
  await att(6000);
@@ -25,5 +26,6 @@ const etape=async(n,f)=>{try{const r=await f();dire(n,Object.assign({t:Math.roun
  await etape('raid images',()=>images(4));
  await att(8000);
  await etape('fin',async()=>({raid:!!U.G.N}));
+ await etape('icloud partie',async()=>{U.sauver(1);await att(3000);const a=await PORTEUR.natif('Donjon','nuageLire',{});return{places:Object.keys(a.valeurs).map(k=>[k,a.valeurs[k].length]),dit:U.garde.ligne().replace(/<[^>]+>/g,' ').slice(0,160)}});
 })();
 })();

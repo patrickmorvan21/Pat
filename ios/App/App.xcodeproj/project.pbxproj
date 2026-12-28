@@ -36,6 +36,7 @@
 		D0130002302683D5004C1ED7 /* DonjonViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonjonViewController.swift; sourceTree = "<group>"; };
 		D0130004302683D5004C1ED7 /* DonjonPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonjonPlugin.swift; sourceTree = "<group>"; };
 		D0130006302683D5004C1ED7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D0130007302683D5004C1ED7 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -77,6 +78,7 @@
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
 				D0130002302683D5004C1ED7 /* DonjonViewController.swift */,
 				D0130004302683D5004C1ED7 /* DonjonPlugin.swift */,
+				D0130007302683D5004C1ED7 /* App.entitlements */,
 				D0130006302683D5004C1ED7 /* PrivacyInfo.xcprivacy */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -303,6 +305,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -325,6 +328,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;

@@ -4,6 +4,7 @@ Cette branche ne contient que l'application. Le jeu lui-même vit dans le dossie
 
 - `www/` : le jeu embarqué, pour jouer dès la première ouverture, même sans réseau.
 - `ios/` : la coque. Écran couché, aucune barre, le premier glissement depuis un bord va au jeu.
+- La partie est gardée dans iCloud, sans rien demander : `DonjonPlugin.swift` ouvre la réserve de 1 Mo du compte Apple (`NSUbiquitousKeyValueStore`), `garde.js`, dans le jeu, décide quoi y mettre. L'envoi vérifie que la version signée y a droit, et s'arrête sinon.
 - `essais/` : la petite scène jouée dans un iPhone simulé à chaque envoi. Elle n'est jamais dans l'application envoyée.
 - `.github/workflows/donjon-iphone.yml` : construit, essaie, puis signe et envoie à TestFlight.
 
@@ -20,6 +21,6 @@ Tant qu'il en manque un, rien n'est envoyé à Apple. Les quatre sont en place d
 
 Pour savoir où l'on en est : onglet Actions, « Donjon, application iPhone », le dernier envoi. Une note en haut de la page dit s'il manque un secret (« Clé »), quelle version est partie, puis quand Apple la dit prête (« TestFlight »). Une version prête arrive d'elle-même au groupe « Premiers essais ».
 
-Pour renvoyer l'application sans refaire l'essai sur l'iPhone simulé, écrire `[envoi seul]` dans le message du commit. `outils/apple.mjs` vérifie la clé avant de réserver un Mac, puis suit la version jusqu'à ce qu'elle soit prête dans TestFlight. Il n'affiche jamais la clé.
+Pour renvoyer l'application sans refaire l'essai sur l'iPhone simulé, écrire `[envoi seul]` dans le message du commit. L'inverse, `[essai seul]`, essaie sans rien envoyer à Apple. `outils/apple.mjs` vérifie la clé avant de réserver un Mac, puis suit la version jusqu'à ce qu'elle soit prête dans TestFlight. Il n'affiche jamais la clé.
 
 Sur un Mac, sans passer par GitHub : `npm ci`, `npx cap sync ios`, puis `npx cap open ios`.
