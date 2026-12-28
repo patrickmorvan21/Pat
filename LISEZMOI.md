@@ -18,6 +18,8 @@ Pour l'envoi, quatre secrets sont à créer une seule fois dans les réglages du
 
 Tant qu'il en manque un, rien n'est envoyé à Apple.
 
+Pour savoir où l'on en est : onglet Actions, « Donjon, application iPhone », le dernier envoi. Une note en haut de la page dit s'il manque un secret (« Clé »), quelle version est partie, puis quand Apple la dit prête (« TestFlight »). Une version prête arrive d'elle-même au groupe « Premiers essais ».
+
 Pour renvoyer l'application sans refaire l'essai sur l'iPhone simulé, écrire `[envoi seul]` dans le message du commit. `outils/apple.mjs` vérifie la clé avant de réserver un Mac, puis suit la version jusqu'à ce qu'elle soit prête dans TestFlight. Il n'affiche jamais la clé.
 
 Sur un Mac, sans passer par GitHub : `npm ci`, `npx cap sync ios`, puis `npx cap open ios`.
