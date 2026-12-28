@@ -1,6 +1,8 @@
-# Donjon vivant, l'application iPhone. Deux travaux :
+# Donjon vivant, l'application iPhone. Quatre travaux :
+# - clefs : les quatre secrets existent-ils (voir LISEZMOI.md), et la clé ouvre-t-elle la fiche du jeu chez Apple ? Sinon, rien ne part ;
 # - essai : la construit pour un iPhone simulé, l'ouvre, joue une petite scène et range les photos sur la branche donjon-iphone-vues ;
-# - envoi : la signe et l'envoie à TestFlight, dès que les quatre secrets existent (voir LISEZMOI.md).
+# - envoi : la signe et l'envoie à TestFlight ;
+# - arrivee : suit la version envoyée jusqu'à ce qu'Apple la dise prête.
 name: Donjon, application iPhone
 
 on:
@@ -15,6 +17,25 @@ permissions:
   contents: read
 
 jobs:
+  clefs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pretes: ${{ steps.voir.outputs.pretes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: La clé ouvre-t-elle la fiche du jeu ?
+        id: voir
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: node outils/apple.mjs ouvrir
+
   essai:
     if: ${{ !contains(github.event.head_commit.message, '[envoi seul]') }}
     runs-on: xcode-27
@@ -41,6 +62,7 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee construction.log | tail -40
           ls dd/Build/Products/Debug-iphonesimulator
       - name: Ouvrir, jouer, photographier
+        timeout-minutes: 22
         run: |
           exec 2> >(tee vues/ouvrir.txt >&2); set -x
           xcrun simctl list devices available > vues/appareils.txt
@@ -52,7 +74,7 @@ jobs:
           xcrun simctl terminate "$ID" fr.donjonvivant.jeu || true
           # la page publique, dans le vrai Safari d'iOS : celle qui explique comment poser l'icône
           xcrun simctl openurl "$ID" https://patrickmorvan21.github.io/Pat/donjon/
-          sleep 15; xcrun simctl io "$ID" screenshot --type=jpeg vues/safari-1.jpg; sleep 6; xcrun simctl io "$ID" screenshot --type=jpeg vues/safari-2.jpg
+          for i in 1 2 3 4; do sleep 20; xcrun simctl io "$ID" screenshot --type=jpeg "vues/safari-$i.jpg"; done
       - name: Ranger les photos et les journaux
         if: always()
         run: |
@@ -62,42 +84,51 @@ jobs:
           cd vues && git init -q -b donjon-iphone-vues && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add -A && git commit -q -m "Vues de l'application, essai ${{ github.run_number }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donjon-iphone-vues
 
   envoi:
+    needs: clefs
+    if: needs.clefs.outputs.pretes == 'oui'
     runs-on: xcode-27
     timeout-minutes: 40
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
-      - name: Les quatre secrets sont-ils là ?
-        id: secrets
-        run: |
-          manque=""
-          for n in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do [ -n "${!n}" ] || manque="$manque $n"; done
-          if [ -n "$manque" ]; then echo "Rien n'est envoyé à Apple : il manque$manque." | tee -a "$GITHUB_STEP_SUMMARY"; echo "pret=non" >> "$GITHUB_OUTPUT"; else echo "pret=oui" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v5
-        if: steps.secrets.outputs.pret == 'oui'
       - uses: actions/setup-node@v5
-        if: steps.secrets.outputs.pret == 'oui'
         with:
           node-version: 24
       - name: Construire, sans signer
-        if: steps.secrets.outputs.pret == 'oui'
         run: |
           npm ci --no-audit --no-fund
           npx cap sync ios
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Donjon.xcarchive" CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGNING_ALLOWED=NO archive 2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -40 || { grep -E "error:" "$RUNNER_TEMP/archive.log" | cut -c1-600 | sort -u | head -8 | sed 's/^/::error title=Construction::/'; exit 1; }
       - name: Signer et envoyer à TestFlight
-        if: steps.secrets.outputs.pret == 'oui'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           set -o pipefail
           CLE="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
-          printf '%s\n' "$ASC_KEY_P8" > "$CLE"; chmod 600 "$CLE"
+          node outils/apple.mjs ranger "$CLE"
           sed "s/__EQUIPE__/$APPLE_TEAM_ID/" ios/envoi.plist > "$RUNNER_TEMP/envoi.plist"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Donjon.xcarchive" -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$RUNNER_TEMP/envoi.plist" -allowProvisioningUpdates -authenticationKeyPath "$CLE" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/envoi.log" || { grep -iE "error|invalid|denied|forbidden" "$RUNNER_TEMP/envoi.log" | cut -c1-900 | sort -u | head -8 | sed 's/^/::error title=Envoi::/'; exit 1; }
           echo "::notice title=Envoi::La version 1.0 (${{ github.run_number }}) est partie chez Apple."
       - name: Effacer la clé
         if: always()
         run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
+
+  arrivee:
+    needs: envoi
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Apple l'a-t-il acceptée ?
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node outils/apple.mjs attendre ${{ github.run_number }}
