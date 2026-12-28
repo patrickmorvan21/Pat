@@ -1,0 +1,16 @@
+{
+  "appId": "fr.donjonvivant.jeu",
+  "appName": "Donjon",
+  "webDir": "www",
+  "backgroundColor": "#141014",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "backgroundColor": "#141014",
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SystemBars": { "style": "DARK" }
+  }
+}

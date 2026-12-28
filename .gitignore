@@ -1,0 +1,9 @@
+node_modules/
+dd/
+vues/
+construction.log
+DerivedData/
+xcuserdata/
+*.p8
+*.ipa
+*.xcarchive

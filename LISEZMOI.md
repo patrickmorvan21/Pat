@@ -1,0 +1,21 @@
+# Donjon vivant, l'application iPhone
+
+Cette branche ne contient que l'application. Le jeu lui-même vit dans le dossier `donjon/` de la branche `gh-pages`, à l'adresse https://patrickmorvan21.github.io/Pat/donjon/ : c'est là que l'application vient chercher chaque nouvelle version, toute seule, à l'ouverture. On ne renvoie donc une application à Apple que si sa coque change, ou tous les 90 jours tant qu'elle passe par TestFlight.
+
+- `www/` : le jeu embarqué, pour jouer dès la première ouverture, même sans réseau.
+- `ios/` : la coque. Écran couché, aucune barre, le premier glissement depuis un bord va au jeu.
+- `essais/` : la petite scène jouée dans un iPhone simulé à chaque envoi. Elle n'est jamais dans l'application envoyée.
+- `.github/workflows/donjon-iphone.yml` : construit, essaie, puis signe et envoie à TestFlight.
+
+Pour l'envoi, quatre secrets sont à créer une seule fois dans les réglages du dépôt (Settings, Secrets and variables, Actions) :
+
+| Nom | Où le trouver |
+| --- | --- |
+| `ASC_KEY_ID` | App Store Connect, Utilisateurs et accès, Intégrations, l'identifiant de la clé |
+| `ASC_ISSUER_ID` | même page, tout en haut |
+| `ASC_KEY_P8` | le contenu du fichier `.p8` téléchargé avec la clé |
+| `APPLE_TEAM_ID` | developer.apple.com, Compte, Détails de l'adhésion |
+
+Tant qu'il en manque un, rien n'est envoyé à Apple.
+
+Sur un Mac, sans passer par GitHub : `npm ci`, `npx cap sync ios`, puis `npx cap open ios`.
