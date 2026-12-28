@@ -1,0 +1,67 @@
+# Construire, signer et envoyer à TestFlight. Appelé par donjon-iphone.yml, jamais lancé seul.
+name: Donjon, envoi à TestFlight
+
+on:
+  workflow_call:
+    outputs:
+      parti:
+        value: ${{ jobs.envoi.outputs.parti }}
+
+permissions:
+  contents: read
+
+jobs:
+  envoi:
+    # Capacitor 9 demande Xcode 27
+    runs-on: xcode-27
+    timeout-minutes: 40
+    outputs:
+      parti: ${{ steps.envoyer.outputs.parti }}
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Construire, sans signer
+        run: |
+          npm ci --no-audit --no-fund
+          npx cap sync ios
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Donjon.xcarchive" CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGNING_ALLOWED=NO archive 2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -40 || { grep -E "error:" "$RUNNER_TEMP/archive.log" | cut -c1-600 | sort -u | head -8 | sed 's/^/::error title=Construction::/'; exit 1; }
+      - name: Autoriser iCloud pour l'identifiant du jeu
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node outils/apple.mjs icloud
+      - name: Écrire dans l'application ce qu'elle a le droit d'utiliser
+        run: |
+          # l'archive n'est pas signée : sans cette signature provisoire, l'envoi oublierait iCloud sans rien dire
+          APP="$RUNNER_TEMP/Donjon.xcarchive/Products/Applications/App.app"
+          sed -e "s/\$(TeamIdentifierPrefix)/$APPLE_TEAM_ID./" -e 's/$(CFBundleIdentifier)/fr.donjonvivant.jeu/' ios/App/App/App.entitlements > "$RUNNER_TEMP/droits.plist"
+          if [ -d "$APP/Frameworks" ]; then find "$APP/Frameworks" -maxdepth 1 -mindepth 1 -exec codesign -f -s - {} \;; fi
+          codesign -f -s - --entitlements "$RUNNER_TEMP/droits.plist" --generate-entitlement-der "$APP"
+      - name: Signer et envoyer à TestFlight
+        id: envoyer
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -o pipefail
+          CLE="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          node outils/apple.mjs ranger "$CLE"
+          sed "s/__EQUIPE__/$APPLE_TEAM_ID/" ios/envoi.plist > "$RUNNER_TEMP/envoi.plist"
+          # une première fois sur place, pour lire la vraie signature avant d'envoyer quoi que ce soit
+          sed 's#<string>upload</string>#<string>export</string>#' "$RUNNER_TEMP/envoi.plist" > "$RUNNER_TEMP/place.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Donjon.xcarchive" -exportPath "$RUNNER_TEMP/place" -exportOptionsPlist "$RUNNER_TEMP/place.plist" -allowProvisioningUpdates -authenticationKeyPath "$CLE" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$RUNNER_TEMP/place.log" 2>&1 || { grep -iE "error|invalid|denied|forbidden" "$RUNNER_TEMP/place.log" | cut -c1-900 | sort -u | head -8 | sed 's/^/::error title=Signature::/'; exit 1; }
+          unzip -q "$RUNNER_TEMP"/place/*.ipa -d "$RUNNER_TEMP/ipa"
+          codesign -d --entitlements - --xml "$RUNNER_TEMP"/ipa/Payload/App.app > "$RUNNER_TEMP/signe.plist" 2>/dev/null
+          plutil -p "$RUNNER_TEMP/signe.plist" | grep -q 'ubiquity-kvstore-identifier.*fr.donjonvivant.jeu' || { echo "::error title=iCloud::La version signée n'a pas le droit d'utiliser iCloud : rien n'est envoyé."; exit 1; }
+          echo "::notice title=iCloud::La version signée a bien le droit d'utiliser iCloud."
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Donjon.xcarchive" -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$RUNNER_TEMP/envoi.plist" -allowProvisioningUpdates -authenticationKeyPath "$CLE" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/envoi.log" || { grep -iE "error|invalid|denied|forbidden" "$RUNNER_TEMP/envoi.log" | cut -c1-900 | sort -u | head -8 | sed 's/^/::error title=Envoi::/'; exit 1; }
+          echo "parti=oui" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Envoi::La version 1.0 (${{ github.run_number }}) est partie chez Apple."
+      - name: Effacer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
