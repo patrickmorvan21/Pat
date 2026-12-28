@@ -23,4 +23,6 @@ Pour savoir où l'on en est : onglet Actions, « Donjon, application iPhone », 
 
 Pour renvoyer l'application sans refaire l'essai sur l'iPhone simulé, écrire `[envoi seul]` dans le message du commit. L'inverse, `[essai seul]`, essaie sans rien envoyer à Apple. `outils/apple.mjs` vérifie la clé avant de réserver un Mac, puis suit la version jusqu'à ce qu'elle soit prête dans TestFlight. Il n'affiche jamais la clé.
 
+Si « envoi » s'arrête avec « The job was not acquired by Runner », GitHub n'avait pas de Mac libre : rien n'est parti chez Apple. Relancer l'exécution depuis l'onglet Actions (« Re-run failed jobs ») suffit.
+
 Sur un Mac, sans passer par GitHub : `npm ci`, `npx cap sync ios`, puis `npx cap open ios`.
