@@ -16,7 +16,7 @@ Pour l'envoi, quatre secrets sont à créer une seule fois dans les réglages du
 | `ASC_KEY_P8` | le contenu du fichier `.p8` téléchargé avec la clé |
 | `APPLE_TEAM_ID` | developer.apple.com, Compte, Détails de l'adhésion |
 
-Tant qu'il en manque un, rien n'est envoyé à Apple.
+Tant qu'il en manque un, rien n'est envoyé à Apple. Les quatre sont en place depuis le 28 décembre 2026.
 
 Pour savoir où l'on en est : onglet Actions, « Donjon, application iPhone », le dernier envoi. Une note en haut de la page dit s'il manque un secret (« Clé »), quelle version est partie, puis quand Apple la dit prête (« TestFlight »). Une version prête arrive d'elle-même au groupe « Premiers essais ».
 
