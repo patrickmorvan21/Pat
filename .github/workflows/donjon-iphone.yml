@@ -73,8 +73,15 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 essais/telephone.py)
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" dd/Build/Products/Debug-iphonesimulator/App.app
+          # un iPhone simulé qui vient de s'allumer met parfois trois minutes à rendre sa première photo : on l'attend avant d'ouvrir le jeu, sinon tout l'essai se joue sans témoin
+          for i in 1 2 3; do date +%T; xcrun simctl io "$ID" screenshot --type=jpeg vues/avant.jpg >/dev/null 2>&1; done
           (xcrun simctl launch --console-pty "$ID" fr.donjonvivant.jeu > vues/console.txt 2>&1 &)
-          for i in $(seq -w 1 ${{ contains(github.event.head_commit.message, '[boutique]') && 42 || 18 }}); do xcrun simctl io "$ID" screenshot --type=jpeg "vues/app-$i.jpg" >/dev/null 2>&1; sleep 4; done
+          # la version de la boutique : une photo à la suite de l'autre, jusqu'à la dernière étape
+          for i in $(seq -w 1 ${{ contains(github.event.head_commit.message, '[boutique]') && 90 || 18 }}); do
+            xcrun simctl io "$ID" screenshot --type=jpeg "vues/app-$i.jpg" >/dev/null 2>&1; echo "$i $(date +%T) $(grep -a -c ESSAI vues/console.txt)" >> vues/heures.txt
+            if grep -a -q 'apres effacement' vues/console.txt; then break; fi
+            sleep ${{ contains(github.event.head_commit.message, '[boutique]') && 1 || 4 }}
+          done
           xcrun simctl terminate "$ID" fr.donjonvivant.jeu || true
           if [ "${{ contains(github.event.head_commit.message, '[boutique]') }}" = true ]; then exit 0; fi
           # la page publique, dans le vrai Safari d'iOS : celle qui explique comment poser l'icône
