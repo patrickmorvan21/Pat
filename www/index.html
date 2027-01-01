@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Donjon vivant</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Underkin</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <style>html,body{background:#141014}</style>
-</head><body><div id="cadre">
+</head><body class="accueil"><div id="cadre">
 <canvas id="cv" role="img" aria-label="Le donjon en vue isométrique, un étage à la fois"></canvas>
 <div id="jeu">
  <div id="haut">
@@ -15,6 +15,7 @@
   <button class="b" id="rentrer" data-a="rentrer">Rentrer</button>
   <button class="x" id="b-menu" data-a="menu" aria-label="Menu"><canvas data-ic="menu"></canvas><i hidden></i></button>
  </div>
+ <div id="temps" hidden></div>
  <nav id="etages" aria-label="Changer d'étage"></nav>
  <button id="obj" hidden></button>
  <div id="toasts" role="status"></div>
@@ -29,6 +30,7 @@
   <button data-a="reglages"><canvas data-ic="reglages"></canvas>Réglages</button>
  </div>
  <button id="construire" class="b fort" data-a="batir" hidden><canvas data-ic="creuser"></canvas>Construire</button>
+ <button id="ouvrir" class="b" data-a="ouvrirGueule" hidden><canvas data-ic="gueule"></canvas>Ouvrir</button>
  <section id="compagnon" class="regl" hidden></section>
  <div id="raid" hidden><div id="ko"></div><div id="alerte" class="regl" role="status" hidden></div><div id="cible" class="regl" hidden></div><div id="rangs"><div id="intrus"></div><button id="piece" class="x" data-a="jeter" aria-label="Lancer une pièce" hidden><canvas data-ic="piece"></canvas><span></span></button><button id="suivre" class="x" data-a="suivre" aria-label="Suivre le raid" hidden><canvas data-ic="oeil"></canvas></button></div></div>
  <div id="bati" hidden>

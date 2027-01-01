@@ -2,7 +2,7 @@
   "name": "donjon-vivant",
   "version": "1.0.0",
   "private": true,
-  "description": "Donjon vivant, application iPhone",
+  "description": "Underkin, application iPhone",
   "scripts": {
     "sync": "cap sync ios"
   },

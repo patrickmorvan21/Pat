@@ -32,6 +32,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="Ouverture" width="90" height="57"/>
+        <image name="Ouverture" width="84" height="84"/>
     </resources>
 </document>
