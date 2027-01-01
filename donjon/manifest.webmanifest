@@ -1,6 +1,6 @@
 {
-  "name": "Donjon vivant",
-  "short_name": "Donjon",
+  "name": "Underkin",
+  "short_name": "Underkin",
   "lang": "fr",
   "description": "Un donjon qui vit. Creuse, piège, prends soin des tiens.",
   "id": "./",
@@ -11,8 +11,8 @@
   "background_color": "#141014",
   "theme_color": "#141014",
   "icons": [
-    {"src": "icone-192-97593b38.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icone-512-9ed82217.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icone-512-9ed82217.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icone-192-59e9d8cd.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512-5bb26459.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone-512-decoupe-974a998b.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
