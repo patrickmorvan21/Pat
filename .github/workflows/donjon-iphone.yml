@@ -47,6 +47,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # [boutique] dans le message : la version qui se suffit à elle-même, celle qu'Apple examine. Sans ce mot, celle qui se met à jour seule.
+      - name: Prendre la version de la boutique
+        if: ${{ contains(github.event.head_commit.message, '[boutique]') }}
+        run: rm -rf www && mv www-boutique www && ls www
       - name: Préparer le projet
         run: |
           mkdir -p vues
@@ -70,8 +74,9 @@ jobs:
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" dd/Build/Products/Debug-iphonesimulator/App.app
           (xcrun simctl launch --console-pty "$ID" fr.donjonvivant.jeu > vues/console.txt 2>&1 &)
-          for i in $(seq -w 1 18); do xcrun simctl io "$ID" screenshot --type=jpeg "vues/app-$i.jpg" >/dev/null 2>&1; sleep 4; done
+          for i in $(seq -w 1 ${{ contains(github.event.head_commit.message, '[boutique]') && 42 || 18 }}); do xcrun simctl io "$ID" screenshot --type=jpeg "vues/app-$i.jpg" >/dev/null 2>&1; sleep 4; done
           xcrun simctl terminate "$ID" fr.donjonvivant.jeu || true
+          if [ "${{ contains(github.event.head_commit.message, '[boutique]') }}" = true ]; then exit 0; fi
           # la page publique, dans le vrai Safari d'iOS : celle qui explique comment poser l'icône
           xcrun simctl openurl "$ID" https://patrickmorvan21.github.io/Pat/donjon/
           for i in 1 2 3 4; do sleep 20; xcrun simctl io "$ID" screenshot --type=jpeg "vues/safari-$i.jpg"; done
@@ -87,7 +92,8 @@ jobs:
   # Une vraie erreur de construction ou de signature, elle, arrête tout de suite.
   envoi:
     needs: clefs
-    if: ${{ needs.clefs.outputs.pretes == 'oui' && !contains(github.event.head_commit.message, '[essai seul]') }}
+    # la version de la boutique ne part chez Apple qu'avec un troisième mot, écrit exprès : [pour Apple]
+    if: ${{ needs.clefs.outputs.pretes == 'oui' && !contains(github.event.head_commit.message, '[essai seul]') && (!contains(github.event.head_commit.message, '[boutique]') || contains(github.event.head_commit.message, '[pour Apple]')) }}
     uses: ./.github/workflows/donjon-envoi.yml
     secrets: inherit
 

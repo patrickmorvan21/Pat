@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Donjon vivant</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<style>html,body{background:#141014}</style>
+</head><body><div id="cadre">
+<canvas id="cv" role="img" aria-label="Le donjon en vue isométrique, un étage à la fois"></canvas>
+<div id="jeu">
+ <div id="haut">
+  <div id="chez"></div>
+  <button class="rang" data-a="rang" aria-label="Ton rang"><span id="v-rang">Terrier</span><i id="j-rang"></i></button>
+  <button class="res" data-a="dirSouffle" aria-label="Ton Souffle"><span id="r-sou"></span></button>
+  <button class="res" id="r-or" data-a="dirOr" aria-label="Ton or"><canvas data-ic="or"></canvas><b id="v-or">0</b></button>
+  <button class="res" id="r-viv" data-a="dirVivres" aria-label="Tes vivres"><canvas data-ic="vivres"></canvas><b id="v-viv">0</b></button>
+  <button class="b" id="rentrer" data-a="rentrer">Rentrer</button>
+  <button class="x" id="b-menu" data-a="menu" aria-label="Menu"><canvas data-ic="menu"></canvas><i hidden></i></button>
+ </div>
+ <nav id="etages" aria-label="Changer d'étage"></nav>
+ <button id="obj" hidden></button>
+ <div id="toasts" role="status"></div>
+ <div id="carton"></div>
+ <div id="menu" hidden>
+  <button data-a="pieges"><canvas data-ic="pics"></canvas>Pièges<b class="pastille" id="p-pie" hidden></b></button>
+  <button data-a="monstres"><canvas data-ic="monstres"></canvas>Monstres<b class="pastille" id="p-mons" hidden></b></button>
+  <button data-a="armes"><canvas data-ic="epee"></canvas>Armes<b class="pastille" id="p-arm" hidden></b></button>
+  <button data-a="grimoire"><canvas data-ic="grimoire"></canvas>Grimoire<b class="pastille" id="p-grim" hidden></b></button>
+  <button data-a="village"><canvas data-ic="village"></canvas>Village<b class="pastille" id="p-vil" hidden></b></button>
+  <button data-a="voisins"><canvas data-ic="voisins"></canvas>Voisins</button>
+  <button data-a="reglages"><canvas data-ic="reglages"></canvas>Réglages</button>
+ </div>
+ <button id="construire" class="b fort" data-a="batir" hidden><canvas data-ic="creuser"></canvas>Construire</button>
+ <button id="ouvrir" class="b" data-a="ouvrirGueule" hidden><canvas data-ic="gueule"></canvas>Ouvrir</button>
+ <section id="compagnon" class="regl" hidden></section>
+ <div id="raid" hidden><div id="ko"></div><div id="alerte" class="regl" role="status" hidden></div><div id="cible" class="regl" hidden></div><div id="rangs"><div id="intrus"></div><button id="piece" class="x" data-a="jeter" aria-label="Lancer une pièce" hidden><canvas data-ic="piece"></canvas><span></span></button><button id="suivre" class="x" data-a="suivre" aria-label="Suivre le raid" hidden><canvas data-ic="oeil"></canvas></button></div></div>
+ <div id="bati" hidden>
+  <div id="b-haut"><button class="x" id="b-annuler" data-b="annuler" aria-label="Annuler"><canvas data-ic="annuler"></canvas></button><button class="x" id="b-refaire" data-b="refaire" aria-label="Refaire"><canvas data-ic="refaire"></canvas></button><button class="x" data-b="murs" aria-label="Hauteur des murs"><canvas data-ic="murs"></canvas></button><span class="res"><canvas data-ic="or"></canvas><b id="b-or">0</b></span><button class="b fort" data-b="finir">Terminer</button></div>
+  <div id="b-bas"></div><p id="b-lache">Lâche ici pour annuler</p>
+ </div>
+ <p id="sous" role="status" hidden></p>
+ <div id="guide" role="status" hidden></div>
+ <div id="fenetre" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <section id="feuille" hidden></section>
+ <div id="plein" hidden></div>
+ <div id="tourne" hidden></div>
+</div></div>
+<script src="porteur.js"></script>
+</body></html>

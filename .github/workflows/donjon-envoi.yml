@@ -26,6 +26,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # [boutique] dans le message : la version qui se suffit à elle-même, celle qu'Apple examine. Sans ce mot, celle qui se met à jour seule.
+      - name: Prendre la version de la boutique
+        if: ${{ contains(github.event.head_commit.message, '[boutique]') }}
+        run: rm -rf www && mv www-boutique www && ls www
       - name: Construire, sans signer
         run: |
           npm ci --no-audit --no-fund
