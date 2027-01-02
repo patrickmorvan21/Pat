@@ -1,6 +1,6 @@
 /* Donjon vivant : le jeu s'ouvre même sans réseau, et chaque nouvelle version arrive seule.
    Une version est un tout : on la télécharge entière, puis on range l'ancienne. On ne touche qu'à nos propres tiroirs : d'autres jeux peuvent vivre à la même adresse. */
-const NOM='donjon-vivant-',V=NOM+'44856fe043',FICHIERS=["./", "jeu-dff2518015.js", "jeu-d1cefd050e.css", "manifest.webmanifest", "icone-180-683ad370.png", "icone-192-59e9d8cd.png"],JEU='jeu-dff2518015.js';
+const NOM='donjon-vivant-',V=NOM+'a534907f14',FICHIERS=["./", "jeu-98afed8336.js", "jeu-d1cefd050e.css", "manifest.webmanifest", "icone-180-683ad370.png", "icone-192-59e9d8cd.png"],JEU='jeu-98afed8336.js';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(FICHIERS.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error(u);/* la page et le jeu arrivent parfois l'un avant l'autre : une page d'hier chercherait un jeu qui n'existe plus. On réessaiera à la prochaine ouverture */return u==='./'?r.clone().text().then(t=>{if(!t.includes(JEU))throw new Error('page d\'hier');return c.put(u,r)}):c.put(u,r)})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith(NOM)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
