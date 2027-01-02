@@ -1,0 +1,33 @@
+2027-01-02 10:28:06.028 App[8139:30191] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/B69B4D2B-20C2-4265-ABA2-AB204A0D6640/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  WebView loaded
+⚡️  [log] - ESSAI page {"n":5,"partie":12}
+⚡️  To Native ->  Donjon nuageLire 4318647
+⚡️  TO JS {"valeurs":{"partie":"{\"k\":\"partie\",\"at\":1798885662824,\"g\":\"hnqlh3k4lc\",\"raids\":12,\"n\":8,\"noms\":[\"Miette\",\"Mozog\",\"Roland\"],\"genre\":\"icloud\",\"v\":4,\"z\":\"DONJON1.7b3JkiTHlSD4Kya45GEsXUzNTG3JywgWsootIIkCQYo0MyApFu4WEQa4uznM3aMTw
+⚡️  [log] - ESSAI deux secondes {"n":5,"s":2,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":0,"panne":false,"vivant":false,"rang":"Citadelle","raids":12,"monstres":3,"plein":"La citadelle de Vorag8 monstres, 12 raidsContinuer","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  [log] - ESSAI six secondes {"n":5,"s":6,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":3.3,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":3,"plein":"La citadelle de Vorag8 monstres, 12 raidsContinuer","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  To Native ->  Donjon veille 4318648
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI treize secondes {"n":5,"s":13,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":10.3,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":3,"plein":"La citadelle de Vorag8 monstres, 12 raidsContinuer","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  [log] - ESSAI doigt {"sel":"#plein:not([hidden]) [data-a=continuer]","la":true,"mot":"Continuer"}
+⚡️  To Native ->  Haptics impact 4318649
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageLire 4318650
+⚡️  TO JS {"valeurs":{"partie":"{\"k\":\"partie\",\"at\":1798885662824,\"g\":\"hnqlh3k4lc\",\"raids\":12,\"n\":8,\"noms\":[\"Miette\",\"Mozog\",\"Roland\"],\"genre\":\"icloud\",\"v\":4,\"z\":\"DONJON1.7b3JkiTHlSD4Kya45GEsXUzNTG3JywgWsootIIkCQYo0MyApFu4WEQa4uznM3aMTw
+⚡️  To Native ->  Donjon nuageEcrire 4318651
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageEcrire 4318652
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 4318653
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI apres continuer {"n":5,"s":19,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":15.7,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":8,"plein":"","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  [log] - ESSAI dans le donjon {"n":5,"s":19,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":15.7,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":8,"plein":"","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  To Native ->  Preferences set 4318654
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 4318655
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 4318656
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 4318657
+⚡️  TO JS undefined
+fr.donjonvivant.jeu: 8139

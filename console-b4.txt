@@ -1,0 +1,35 @@
+2027-01-02 10:34:16.699 App[11973:43600] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/9A1FB842-07A1-45AB-A76B-1122DBFE709B/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  WebView loaded
+⚡️  [log] - ESSAI page {"n":4,"partie":9}
+⚡️  To Native ->  Donjon nuageLire 10973588
+⚡️  TO JS {"allume":false,"valeurs":{"garde0":"{\"k\":\"garde0\",\"at\":1798885706673,\"g\":\"hnqlh3k4lc\",\"raids\":12,\"n\":8,\"noms\":[\"Miette\",\"Mozog\",\"Roland\"],\"genre\":\"icloud\",\"v\":4,\"z\":\"DONJON1.7b3JkiTHlSD4Kya45GEsXUzNTG3JywgWsootIIkCQYo0MyApFu
+⚡️  [log] - ESSAI deux secondes {"n":4,"s":2,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":0.7,"panne":false,"vivant":true,"rang":"Citadelle","raids":9,"monstres":5,"plein":"La citadelle de Vorag9 monstres, 9 raidsContinuer","muet":"","garde":9,"tenu":"1798467699"}
+⚡️  To Native ->  Donjon veille 10973589
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI six secondes {"n":4,"s":6,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":4.7,"panne":false,"vivant":true,"rang":"Citadelle","raids":9,"monstres":5,"plein":"La citadelle de Vorag9 monstres, 9 raidsContinuer","muet":"","garde":9,"tenu":"1798467699"}
+⚡️  [log] - ESSAI treize secondes {"n":4,"s":13,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":11.7,"panne":false,"vivant":true,"rang":"Citadelle","raids":9,"monstres":5,"plein":"La citadelle de Vorag9 monstres, 9 raidsContinuer","muet":"","garde":9,"tenu":"1798883946"}
+⚡️  [log] - ESSAI doigt {"sel":"#plein:not([hidden]) [data-a=continuer]","la":true,"mot":"Continuer"}
+⚡️  To Native ->  Haptics impact 10973590
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 10973591
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI apres continuer {"n":4,"s":19,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":17.1,"panne":false,"vivant":true,"rang":"Citadelle","raids":9,"monstres":9,"plein":"Une autre partie t’attendDans ton iCloud : raid 12, 8 monstres, Miette, Mozog, Roland.Repr","muet":"","garde":9,"tenu":"1798883946"}
+⚡️  [log] - ESSAI doigt {"mot":"Reprendre celle-là","a":"nuageOui"}
+⚡️  To Native ->  Donjon nuageEcrire 10973592
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 10973593
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageEcrire 10973594
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 10973595
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI doigt {"mot":"Me voilà","a":"finPlein"}
+⚡️  [log] - ESSAI dans le donjon {"n":4,"s":24,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":22,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":8,"plein":"","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  To Native ->  Preferences set 10973596
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 10973597
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 10973598
+⚡️  TO JS undefined
+fr.donjonvivant.jeu: 11973

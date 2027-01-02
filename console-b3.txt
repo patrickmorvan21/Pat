@@ -1,0 +1,18 @@
+2027-01-02 10:33:08.216 App[11444:41766] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/9A1FB842-07A1-45AB-A76B-1122DBFE709B/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  [log] - ESSAI page {"n":3,"partie":9}
+⚡️  WebView loaded
+⚡️  To Native ->  Donjon nuageLire 25641017
+⚡️  TO JS {"valeurs":{"partie":"{\"k\":\"partie\",\"at\":1798885706673,\"g\":\"hnqlh3k4lc\",\"raids\":12,\"n\":8,\"noms\":[\"Miette\",\"Mozog\",\"Roland\"],\"genre\":\"icloud\",\"v\":4,\"z\":\"DONJON1.7b3JkiTHlSD4Kya45GEsXUzNTG3JywgWsootIIkCQYo0MyApFu4WEQaYuznM3aMTw
+⚡️  [log] - ESSAI deux secondes {"n":3,"s":2,"joue":"cb4d26f4c9","page":null,"ouvrir":false,"t":0.1,"panne":false,"vivant":null,"rang":"Citadelle","raids":9,"monstres":9,"plein":"J’ai dit aux autres que tu reviendrais.La lampe de l’entrée est restée allumée. Anselme s’","muet":"","garde":9,"tenu":null}
+⚡️  To Native ->  Donjon veille 25641018
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI six secondes {"n":3,"s":6,"joue":"cb4d26f4c9","page":null,"ouvrir":false,"t":3,"panne":false,"vivant":null,"rang":"Citadelle","raids":9,"monstres":9,"plein":"J’ai dit aux autres que tu reviendrais.La lampe de l’entrée est restée allumée. Anselme s’","muet":"","garde":9,"tenu":null}
+⚡️  To Native ->  Preferences set 25641019
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI treize secondes {"n":3,"s":13,"joue":"cb4d26f4c9","page":null,"ouvrir":false,"t":10,"panne":false,"vivant":null,"rang":"Citadelle","raids":9,"monstres":9,"plein":"J’ai dit aux autres que tu reviendrais.La lampe de l’entrée est restée allumée. Anselme s’","muet":"","garde":9,"tenu":"1798467699"}
+⚡️  To Native ->  Preferences set 25641020
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 25641021
+⚡️  TO JS undefined
+fr.donjonvivant.jeu: 11444

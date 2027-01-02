@@ -1,0 +1,45 @@
+2027-01-02 10:27:19.110 App[6979:27128] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/B69B4D2B-20C2-4265-ABA2-AB204A0D6640/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  [log] - ESSAI page {"n":3,"partie":12}
+⚡️  WebView loaded
+⚡️  [error] - partie illisible {}
+⚡️  To Native ->  Donjon nuageLire 25979559
+⚡️  TO JS {"allume":false,"valeurs":{}}
+⚡️  [log] - ESSAI deux secondes {"n":3,"s":2,"joue":"cb4d26f4c9","page":null,"ouvrir":false,"t":0.6,"panne":true,"vivant":null,"rang":"Terrier","raids":0,"monstres":3,"plein":"Donjon vivantTu te réveilles sous une montagne, assis sur un tas d’or. Trois monstres t’at","muet":"","garde":12,"tenu":null}
+⚡️  To Native ->  Donjon nuageLire 25979560
+⚡️  TO JS {"allume":false,"valeurs":{}}
+⚡️  To Native ->  Preferences get 25979561
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences get 25979562
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences get 25979563
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences set 25979564
+⚡️  TO JS undefined
+⚡️  WebView loaded
+⚡️  [log] - ESSAI page {"n":4,"partie":12}
+⚡️  To Native ->  Donjon nuageLire 53362838
+⚡️  TO JS {"valeurs":{},"allume":false}
+⚡️  [log] - ESSAI deux secondes {"n":4,"s":2,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":1.3,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":3,"plein":"La citadelle de Vorag8 monstres, 12 raidsContinuer","muet":"","garde":12,"tenu":null}
+⚡️  To Native ->  Donjon veille 53362839
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI six secondes {"n":4,"s":6,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":5.4,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":3,"plein":"La citadelle de Vorag8 monstres, 12 raidsContinuer","muet":"","garde":12,"tenu":null}
+⚡️  [log] - ESSAI treize secondes {"n":4,"s":13,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":12.3,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":3,"plein":"La citadelle de Vorag8 monstres, 12 raidsContinuer","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  [log] - ESSAI doigt {"sel":"#plein:not([hidden]) [data-a=continuer]","la":true,"mot":"Continuer"}
+⚡️  To Native ->  Haptics impact 53362840
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageLire 53362841
+⚡️  TO JS {"valeurs":{},"allume":false}
+⚡️  To Native ->  Donjon nuageEcrire 53362842
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageEcrire 53362843
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 53362844
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI apres continuer {"n":4,"s":19,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":17.6,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":8,"plein":"J’ai compté les heures. Enfin, j’ai compté jusqu’à un, beaucoup de fois.Sur la tombe d’Éti","muet":"","garde":12,"tenu":"1798883946"}
+⚡️  [log] - ESSAI doigt {"mot":"Me voilà","a":"finPlein"}
+⚡️  To Native ->  Preferences set 53362845
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI doigt {"mot":"Continuer la mienne","a":"departGarde"}
+⚡️  [log] - ESSAI dans le donjon {"n":4,"s":24,"joue":"44856fe043","page":"8bd1710a70","ouvrir":true,"t":22.6,"panne":false,"vivant":true,"rang":"Citadelle","raids":12,"monstres":8,"plein":"","muet":"","garde":12,"tenu":"1798883946"}
+fr.donjonvivant.jeu: 6979

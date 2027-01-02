@@ -1,0 +1,280 @@
+++ xcrun simctl list devices available -j
+++ python3 essais/telephone.py
+Choisi : (True, [27, 2], 'iPhone 18 Pro', 'F852F897-E237-4900-A00E-504F5C61EED1')
++ ID=F852F897-E237-4900-A00E-504F5C61EED1
++ xcrun simctl boot F852F897-E237-4900-A00E-504F5C61EED1
++ xcrun simctl bootstatus F852F897-E237-4900-A00E-504F5C61EED1 -b
++ xcrun simctl install F852F897-E237-4900-A00E-504F5C61EED1 dd/Build/Products/Debug-iphonesimulator/App.app
++ for i in 1 2 3
++ date +%T
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/avant.jpg
++ for i in 1 2 3
++ date +%T
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/avant.jpg
++ for i in 1 2 3
++ date +%T
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/avant.jpg
++ tee vues/en-ligne.txt
+++ date +%s
++ curl -fsS 'https://patrickmorvan21.github.io/Pat/donjon/version.json?1798885586'
++ ouvrir a 1 26
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885612
++ i=0
+++ date +%s
++ '[' 1798885586 -lt 1798885612 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a1-01.jpg
+++ date +%T
++ echo 'a1 1 10:26:29'
++ sleep 2
+++ date +%s
++ '[' 1798885591 -lt 1798885612 ']'
++ i=2
+++ printf %02d 2
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a1-02.jpg
+++ date +%T
++ echo 'a1 2 10:26:44'
++ sleep 2
+++ date +%s
++ '[' 1798885606 -lt 1798885612 ']'
++ i=3
+++ printf %02d 3
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a1-03.jpg
+++ date +%T
++ echo 'a1 3 10:26:49'
++ sleep 2
+++ date +%s
++ '[' 1798885611 -lt 1798885612 ']'
++ i=4
+++ printf %02d 4
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a1-04.jpg
+++ date +%T
++ echo 'a1 4 10:26:52'
++ sleep 2
+++ date +%s
++ '[' 1798885614 -lt 1798885612 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ ouvrir a 2 12
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885630
++ i=0
+++ date +%s
++ '[' 1798885618 -lt 1798885630 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a2-01.jpg
+++ date +%T
++ echo 'a2 1 10:27:07'
++ sleep 2
+++ date +%s
++ '[' 1798885629 -lt 1798885630 ']'
++ i=2
+++ printf %02d 2
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a2-02.jpg
+++ date +%T
++ echo 'a2 2 10:27:12'
++ sleep 2
+++ date +%s
++ '[' 1798885634 -lt 1798885630 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ ouvrir a 3 42
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885679
++ i=0
+++ date +%s
++ '[' 1798885637 -lt 1798885679 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-01.jpg
+++ date +%T
++ echo 'a3 1 10:27:20'
++ sleep 2
+++ date +%s
++ '[' 1798885642 -lt 1798885679 ']'
++ i=2
+++ printf %02d 2
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-02.jpg
+++ date +%T
++ echo 'a3 2 10:27:24'
++ sleep 2
+++ date +%s
++ '[' 1798885646 -lt 1798885679 ']'
++ i=3
+++ printf %02d 3
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-03.jpg
+++ date +%T
++ echo 'a3 3 10:27:28'
++ sleep 2
+++ date +%s
++ '[' 1798885650 -lt 1798885679 ']'
++ i=4
+++ printf %02d 4
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-04.jpg
+++ date +%T
++ echo 'a3 4 10:27:32'
++ sleep 2
+++ date +%s
++ '[' 1798885654 -lt 1798885679 ']'
++ i=5
+++ printf %02d 5
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-05.jpg
+++ date +%T
++ echo 'a3 5 10:27:36'
++ sleep 2
+++ date +%s
++ '[' 1798885658 -lt 1798885679 ']'
++ i=6
+++ printf %02d 6
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-06.jpg
+++ date +%T
++ echo 'a3 6 10:27:40'
++ sleep 2
+++ date +%s
++ '[' 1798885662 -lt 1798885679 ']'
++ i=7
+++ printf %02d 7
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a3-07.jpg
+++ date +%T
++ echo 'a3 7 10:27:56'
++ sleep 2
+++ date +%s
++ '[' 1798885679 -lt 1798885679 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ ouvrir a 4 24
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885708
++ i=0
+++ date +%s
++ '[' 1798885684 -lt 1798885708 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a4-01.jpg
+++ date +%T
++ echo 'a4 1 10:28:07'
++ sleep 2
+++ date +%s
++ '[' 1798885689 -lt 1798885708 ']'
++ i=2
+++ printf %02d 2
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/a4-02.jpg
+++ date +%T
++ echo 'a4 2 10:28:23'
++ sleep 2
+++ date +%s
++ '[' 1798885708 -lt 1798885708 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ xcrun simctl uninstall F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ cp essais/partie.js dd/Build/Products/Debug-iphonesimulator/App.app/public/partie.js
++ xcrun simctl install F852F897-E237-4900-A00E-504F5C61EED1 dd/Build/Products/Debug-iphonesimulator/App.app
++ ouvrir b 1 26
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885804
++ i=0
+++ date +%s
++ '[' 1798885778 -lt 1798885804 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b1-01.jpg
+++ date +%T
++ echo 'b1 1 10:29:45'
++ sleep 2
+++ date +%s
++ '[' 1798885787 -lt 1798885804 ']'
++ i=2
+++ printf %02d 2
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b1-02.jpg
+++ date +%T
++ echo 'b1 2 10:29:56'
++ sleep 2
+++ date +%s
++ '[' 1798885798 -lt 1798885804 ']'
++ i=3
+++ printf %02d 3
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b1-03.jpg
+++ date +%T
++ echo 'b1 3 10:30:00'
++ sleep 2
+++ date +%s
++ '[' 1798885802 -lt 1798885804 ']'
++ i=4
+++ printf %02d 4
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b1-04.jpg
+++ date +%T
++ echo 'b1 4 10:30:03'
++ sleep 2
+++ date +%s
++ '[' 1798885805 -lt 1798885804 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ ouvrir b 2 12
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885823
++ i=0
+++ date +%s
++ '[' 1798885811 -lt 1798885823 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b2-01.jpg
+++ date +%T
++ echo 'b2 1 10:32:23'
++ sleep 2
+++ date +%s
++ '[' 1798885945 -lt 1798885823 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ ouvrir b 3 24
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798885994
++ i=0
+++ date +%s
++ '[' 1798885970 -lt 1798885994 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b3-01.jpg
+++ date +%T
++ echo 'b3 1 10:33:25'
++ sleep 2
+++ date +%s
++ '[' 1798886011 -lt 1798885994 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ ouvrir b 4 42
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ date +%s
++ T=1798886095
++ i=0
+++ date +%s
++ '[' 1798886053 -lt 1798886095 ']'
++ i=1
+++ printf %02d 1
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b4-01.jpg
+++ date +%T
++ echo 'b4 1 10:34:31'
++ sleep 2
+++ date +%s
++ '[' 1798886073 -lt 1798886095 ']'
++ i=2
+++ printf %02d 2
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/b4-02.jpg
+++ date +%T
++ echo 'b4 2 10:35:14'
++ sleep 2
+++ date +%s
++ '[' 1798886118 -lt 1798886095 ']'
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ sleep 2
++ grep -a -h ESSAI vues/console-a1.txt vues/console-a2.txt vues/console-a3.txt vues/console-a4.txt vues/console-b1.txt vues/console-b2.txt vues/console-b3.txt vues/console-b4.txt
++ cut -c1-400

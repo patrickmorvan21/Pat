@@ -1,0 +1,18 @@
+2027-01-02 10:27:00.219 App[6068:24640] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/B69B4D2B-20C2-4265-ABA2-AB204A0D6640/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  WebView loaded
+⚡️  [log] - ESSAI page {"n":2,"partie":12}
+⚡️  [error] - partie illisible {}
+
+⚡️  ------ STARTUP JS ERROR ------
+
+⚡️  TypeError: null is not an object (evaluating '$("ouvrir").hidden=!cl_||$("construire").hidden||g<5||!!U.visite||!!U.rejeu')
+⚡️  URL: capacitor://localhost
+⚡️  localhost:2:2194078
+
+⚡️  See above for help with debugging blank-screen issues
+⚡️  [error] - {}
+⚡️  [log] - ESSAI erreur {"m":"TypeError: null is not an object (evaluating '$(\"ouvrir\").hidden=!cl_||$(\"construire\").hidden||g<5||!!U.visite||!!U.rejeu')"}
+⚡️  [log] - ESSAI deux secondes {"n":2,"s":2,"joue":"b545abcfa3","page":null,"ouvrir":false,"t":0,"panne":true,"vivant":null,"rang":"Citadelle","raids":0,"monstres":3,"plein":"","muet":"","garde":12,"tenu":null}
+⚡️  [log] - ESSAI six secondes {"n":2,"s":6,"joue":"b545abcfa3","page":null,"ouvrir":false,"t":0,"panne":true,"vivant":null,"rang":"Citadelle","raids":0,"monstres":3,"plein":"","muet":"","garde":12,"tenu":null}
+fr.donjonvivant.jeu: 6068

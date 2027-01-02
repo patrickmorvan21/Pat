@@ -1,0 +1,18 @@
+2027-01-02 10:31:22.581 App[10066:37262] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/9A1FB842-07A1-45AB-A76B-1122DBFE709B/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  [log] - ESSAI page {"n":2,"partie":9}
+⚡️  WebView loaded
+⚡️  [log] - ESSAI deux secondes {"n":2,"s":2,"joue":"cb4d26f4c9","page":null,"ouvrir":false,"t":0,"panne":false,"vivant":null,"rang":"Terrier","raids":null,"monstres":null,"plein":"","muet":"","garde":9,"tenu":null}
+⚡️  [error] - {}
+
+⚡️  ------ STARTUP JS ERROR ------
+
+⚡️  TypeError: null is not an object (evaluating '$("ouvrir").hidden=!cl_||$("construire").hidden||g<5||!!U.visite||!!U.rejeu')
+⚡️  URL: capacitor://localhost
+⚡️  localhost:2:2194078
+
+⚡️  See above for help with debugging blank-screen issues
+⚡️  [log] - ESSAI erreur {"m":"TypeError: null is not an object (evaluating '$(\"ouvrir\").hidden=!cl_||$(\"construire\").hidden||g<5||!!U.visite||!!U.rejeu')"}
+⚡️  [log] - ESSAI six secondes {"n":2,"s":50,"joue":"b545abcfa3","page":null,"ouvrir":false,"t":0,"panne":false,"vivant":null,"rang":"Citadelle","raids":9,"monstres":5,"plein":"La citadelle de Vorag9 monstres, 9 raidsContinuer","muet":"","garde":9,"tenu":null}
+⚡️  [log] - ESSAI treize secondes {"n":2,"s":50,"joue":"b545abcfa3","page":null,"ouvrir":false,"t":0,"panne":false,"vivant":null,"rang":"Citadelle","raids":9,"monstres":5,"plein":"La citadelle de Vorag9 monstres, 9 raidsContinuer","muet":"","garde":9,"tenu":null}
+fr.donjonvivant.jeu: 10066
