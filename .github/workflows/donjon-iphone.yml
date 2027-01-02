@@ -1,47 +1,23 @@
-# Donjon vivant, l'application iPhone. Quatre travaux :
-# - clefs : les quatre secrets existent-ils (voir LISEZMOI.md), et la clé ouvre-t-elle la fiche du jeu chez Apple ? Sinon, rien ne part ;
-# - essai : la construit pour un iPhone simulé, l'ouvre, joue une petite scène et range les photos sur la branche donjon-iphone-vues ;
-# - envoi : la signe et l'envoie à TestFlight ;
-# - arrivee : suit la version envoyée jusqu'à ce qu'Apple la dise prête.
-name: Donjon, application iPhone
+# L'application de TestFlight telle qu'elle est installée depuis le 28 décembre (1.0, 9), ouverte sur un iPhone simulé.
+# Elle part avec, dans son tiroir, la version du 1er janvier qui restait noire, puis va chercher celle qui est en ligne : se répare-t-elle toute seule ?
+# Cette branche ne fait que ça. Rien ne part chez Apple.
+name: Donjon, l'application d'hier
 
 on:
   push:
-    branches: [donjon-iphone]
+    branches: [donjon-iphone-ancienne]
 
 concurrency:
-  group: donjon-iphone
+  group: donjon-iphone-ancienne
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  clefs:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      pretes: ${{ steps.voir.outputs.pretes }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - name: La clé ouvre-t-elle la fiche du jeu ?
-        id: voir
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: node outils/apple.mjs ouvrir
-
   essai:
-    if: ${{ !contains(github.event.head_commit.message, '[envoi seul]') }}
     runs-on: xcode-27
     timeout-minutes: 40
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -52,76 +28,45 @@ jobs:
           mkdir -p vues
           npm ci --no-audit --no-fund
           npx cap sync ios
-          cp essais/partie.js essais/essai-ios.js ios/App/App/public/
-          sed -i '' 's#<script src="porteur.js"></script>#<script src="partie.js"></script><script src="porteur.js"></script><script src="essai-ios.js"></script>#' ios/App/App/public/index.html
-          grep -c essai-ios.js ios/App/App/public/index.html
+          P=ios/App/App/public; mkdir -p $P/noire
+          NOIRE=https://raw.githubusercontent.com/${{ github.repository }}/71932ec8/donjon
+          curl -fsS "$NOIRE/version.json" -o $P/noire/version.json
+          for f in $(python3 -c "import json;q=json.load(open('$P/noire/version.json'));print(q['js'][0],q['css'][0])"); do curl -fsS "$NOIRE/$f" -o "$P/noire/$f"; done
+          ls -la $P/noire
+          cp essais/partie-visite.js $P/partie.js; cp essais/ancienne.js $P/
+          sed -i '' 's#<script src="porteur.js"></script>#<script src="partie.js"></script><script src="ancienne.js"></script>#' $P/index.html
+          grep -c ancienne.js $P/index.html
       - name: Construire pour l'iPhone simulé
         run: |
           xcodebuild -version | tee vues/xcode.txt
           set -o pipefail
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build 2>&1 | tee construction.log | tail -40
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build 2>&1 | tee construction.log | tail -5
           ls dd/Build/Products/Debug-iphonesimulator
-      - name: Ouvrir, jouer, photographier
+      - name: Ouvrir quatre fois chaque partie, photographier
         timeout-minutes: 22
         run: |
           exec 2> >(tee vues/ouvrir.txt >&2); set -x
-          xcrun simctl list devices available > vues/appareils.txt
           ID=$(xcrun simctl list devices available -j | python3 essais/telephone.py)
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" dd/Build/Products/Debug-iphonesimulator/App.app
-          (xcrun simctl launch --console-pty "$ID" fr.donjonvivant.jeu > vues/console.txt 2>&1 &)
-          for i in $(seq -w 1 18); do xcrun simctl io "$ID" screenshot --type=jpeg "vues/app-$i.jpg" >/dev/null 2>&1; sleep 4; done
-          xcrun simctl terminate "$ID" fr.donjonvivant.jeu || true
-          # la page publique, dans le vrai Safari d'iOS : celle qui explique comment poser l'icône
-          xcrun simctl openurl "$ID" https://patrickmorvan21.github.io/Pat/donjon/
-          for i in 1 2 3 4; do sleep 20; xcrun simctl io "$ID" screenshot --type=jpeg "vues/safari-$i.jpg"; done
+          for i in 1 2 3; do date +%T; xcrun simctl io "$ID" screenshot --type=jpeg vues/avant.jpg >/dev/null 2>&1; done
+          curl -fsS "https://patrickmorvan21.github.io/Pat/donjon/version.json?$(date +%s)" | tee vues/en-ligne.txt
+          # a : une partie que le jeu du 28 décembre ne sait plus lire (l'état de la capture). b : une partie qu'il sait lire
+          ouvrir() { # lettre, numéro, secondes
+            (xcrun simctl launch --console-pty "$ID" fr.donjonvivant.jeu > "vues/console-$1$2.txt" 2>&1 &)
+            T=$(( $(date +%s) + $3 )); i=0
+            while [ $(date +%s) -lt $T ]; do i=$((i+1)); xcrun simctl io "$ID" screenshot --type=jpeg "vues/$1$2-$(printf %02d $i).jpg" >/dev/null 2>&1; echo "$1$2 $i $(date +%T)" >> vues/heures.txt; sleep 2; done
+            xcrun simctl terminate "$ID" fr.donjonvivant.jeu || true; sleep 2
+          }
+          ouvrir a 1 26; ouvrir a 2 12; ouvrir a 3 42; ouvrir a 4 24
+          xcrun simctl uninstall "$ID" fr.donjonvivant.jeu
+          cp essais/partie.js dd/Build/Products/Debug-iphonesimulator/App.app/public/partie.js
+          xcrun simctl install "$ID" dd/Build/Products/Debug-iphonesimulator/App.app
+          ouvrir b 1 26; ouvrir b 2 12; ouvrir b 3 24; ouvrir b 4 42
+          grep -a -h ESSAI vues/console-*.txt | cut -c1-400 || true
       - name: Ranger les photos et les journaux
         if: always()
         run: |
-          grep -E "error:|warning: .*(Donjon|App\.swift)|BUILD" construction.log | head -80 > vues/construction.txt || true
-          tail -c 60000 construction.log > vues/construction-fin.txt || true
+          grep -E "error:|BUILD" construction.log | head -80 > vues/construction.txt || true
           for f in vues/*.jpg; do [ -f "$f" ] && sips -Z 1400 "$f" >/dev/null; done
-          cd vues && git init -q -b donjon-iphone-vues && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add -A && git commit -q -m "Vues de l'application, essai ${{ github.run_number }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donjon-iphone-vues
-
-  # GitHub renonce après 15 minutes sans Mac libre, et rien n'est alors parti : on se remet dans la file, quatre fois en tout.
-  # Une vraie erreur de construction ou de signature, elle, arrête tout de suite.
-  envoi:
-    needs: clefs
-    if: ${{ needs.clefs.outputs.pretes == 'oui' && !contains(github.event.head_commit.message, '[essai seul]') }}
-    uses: ./.github/workflows/donjon-envoi.yml
-    secrets: inherit
-
-  envoi2:
-    needs: envoi
-    if: ${{ !cancelled() && needs.envoi.result == 'cancelled' }}
-    uses: ./.github/workflows/donjon-envoi.yml
-    secrets: inherit
-
-  envoi3:
-    needs: envoi2
-    if: ${{ !cancelled() && needs.envoi2.result == 'cancelled' }}
-    uses: ./.github/workflows/donjon-envoi.yml
-    secrets: inherit
-
-  envoi4:
-    needs: envoi3
-    if: ${{ !cancelled() && needs.envoi3.result == 'cancelled' }}
-    uses: ./.github/workflows/donjon-envoi.yml
-    secrets: inherit
-
-  arrivee:
-    needs: [envoi, envoi2, envoi3, envoi4]
-    if: ${{ !cancelled() && contains(needs.*.outputs.parti, 'oui') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - name: Apple l'a-t-il acceptée ?
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: node outils/apple.mjs attendre ${{ github.run_number }}
+          cd vues && git init -q -b donjon-iphone-ancienne-vues && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add -A && git commit -q -m "L'application d'hier, essai ${{ github.run_number }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donjon-iphone-ancienne-vues
