@@ -1,0 +1,148 @@
+2027-01-02 10:51:41.289 App[4898:20871] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Data/Application/E37AB42B-72AC-4BD6-A875-AD1CAFF6A502/Library/Cookies/fr.donjonvivant.jeu.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  Preferences get 84024303
+⚡️  TO JS {"value":null}
+⚡️  WebView loaded
+⚡️  To Native ->  Donjon nuageLire 84024304
+⚡️  TO JS {"valeurs":{},"allume":false}
+⚡️  To Native ->  Preferences set 84024305
+⚡️  [log] - ESSAI ecran {"t":2,"page":[874,402],"ecran":[402,874],"points":3,"jeu":[874,402,3],"debout":false,"surs":[62,0,62,20],"vars":["62px","62px","0px","20px"]}
+⚡️  [log] - ESSAI moteur {"t":2,"agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148","sur":true,"sceau":true,"session":"auto","vibre":true,"lettres":false,"adresse":"capacitor://localhost","version":["a34c1b3654",1798885493],"coque":[true,true]}
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences get 84024306
+⚡️  TO JS {"value":"oui"}
+⚡️  To Native ->  Haptics impact 84024307
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon veille 84024308
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageEcrire 84024309
+⚡️  [log] - ESSAI reserve {"t":2,"lu":"oui"}
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageLire 84024310
+⚡️  TO JS {"valeurs":{"essai":"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+⚡️  To Native ->  Donjon nuageEcrire 84024311
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageLire 84024312
+⚡️  TO JS {"valeurs":{},"allume":false}
+⚡️  [log] - ESSAI icloud {"t":3,"ecrit":{"ok":true},"lu":70000,"efface":true,"allume":false}
+⚡️  To Native ->  Donjon nuageLire 84024313
+⚡️  TO JS {"valeurs":{},"allume":false}
+⚡️  To Native ->  Preferences get 84024314
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences get 84024315
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences get 84024316
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Donjon veille 84024317
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024318
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI ouvrir les yeux {"t":13,"plan":3,"etages":4,"pas":75,"close":true}
+⚡️  To Native ->  Donjon nuageEcrire 84024319
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageEcrire 84024320
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 84024321
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences set 84024322
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI visite {"t":28,"parSeconde":60,"pireAttente":58}
+⚡️  To Native ->  Donjon nuageEcrire 84024323
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 84024324
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024325
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI muret {"t":30,"lecon":true,"ms":123}
+⚡️  [log] - ESSAI trace {"t":37,"bords":5,"refus":0,"de":75,"a":85,"ms":37}
+⚡️  To Native ->  Haptics impact 84024326
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageEcrire 84024327
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 84024328
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024329
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024330
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI gueule {"t":47,"parSeconde":31,"pireAttente":175}
+⚡️  [log] - ESSAI premier raid {"t":58,"intrus":2,"parSeconde":28,"pireAttente":158}
+⚡️  [log] - ESSAI partie {"t":62,"monstres":9,"or":1840}
+⚡️  To Native ->  Preferences set 84024331
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageEcrire 84024332
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Preferences set 84024333
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI repos {"t":72,"parSeconde":24,"pireAttente":106}
+⚡️  To Native ->  Haptics impact 84024334
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI construire {"t":76}
+⚡️  To Native ->  Preferences set 84024335
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024336
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageEcrire 84024337
+⚡️  TO JS {"ok":true}
+⚡️  [log] - ESSAI raid {"t":86,"intrus":7}
+⚡️  [log] - ESSAI raid images {"t":99,"parSeconde":36,"pireAttente":79}
+⚡️  To Native ->  Preferences set 84024338
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI fin {"t":107,"raid":true}
+⚡️  To Native ->  Donjon nuageLire 84024339
+⚡️  TO JS {"allume":false,"valeurs":{"partie":"{\"k\":\"partie\",\"at\":1798887195391,\"g\":\"hnqm5z63pn\",\"raids\":9,\"n\":9,\"noms\":[\"Miette\",\"Mousse\",\"Mozog\"],\"genre\":\"icloud\",\"v\":4,\"z\":\"DONJON1.7V3bkts4kv0VhV_6RaUAwLvfZnZ2YidiZyaiZ7ZfXA4HJbFUbFO
+⚡️  [log] - ESSAI icloud partie {"t":110,"places":[["partie",10725],["garde0",8595]],"dit":" Gardée sur cet appareil à l'instant. Confiée à iCloud à l'instant, si iCloud est allumé sur ce téléphone.  Quand le jeu est fermé, les récoltes attendent et pe"}
+⚡️  To Native ->  Haptics impact 84024340
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024341
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024342
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 84024343
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI reglages {"t":141,"moments":false,"dit":"eprendre une Recommencer un donjon Tout effacer Reprendre ma partie d’avant 3 monstres, 1 raid. Celle-ci prendra sa place, bien rangée. Le jeu Version du 2 janvier à 10 h 24. Ce que le jeu sait de toi"}
+⚡️  To Native ->  Haptics impact 84024344
+⚡️  TO JS undefined
+⚡️  [log] - ESSAI sait de toi {"t":146,"dit":"Rien Ce que le jeu sait de toi Le jeu ne récolte rien : ni mesure, ni publicité, ni compte à créer. Personne ne sait com","dehors":[]}
+⚡️  To Native ->  Haptics impact 84024345
+⚡️  TO JS undefined
+⚡️  To Native ->  Donjon nuageEcrire 84024346
+⚡️  [log] - ESSAI effacer {"t":157}
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageEcrire 84024347
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageEcrire 84024348
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageEcrire 84024349
+⚡️  TO JS {"ok":true}
+⚡️  To Native ->  Donjon nuageLire 84024350
+⚡️  TO JS {"allume":false,"valeurs":{}}
+⚡️  To Native ->  Preferences remove 84024351
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences remove 84024352
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences remove 84024353
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences remove 84024354
+⚡️  TO JS undefined
+⚡️  To Native ->  Preferences get 101156547
+⚡️  WebView loaded
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Donjon nuageLire 101156548
+⚡️  TO JS {"allume":false,"valeurs":{}}
+⚡️  To Native ->  Donjon nuageLire 101156549
+⚡️  TO JS {"allume":false,"valeurs":{}}
+⚡️  To Native ->  Preferences get 101156550
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences get 101156551
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Preferences get 101156552
+⚡️  TO JS {"value":null}
+⚡️  To Native ->  Donjon nuageLire 101156553
+⚡️  TO JS {"allume":false,"valeurs":{}}
+⚡️  To Native ->  Preferences get 101156554
+⚡️  TO JS {"value":null}
+⚡️  [log] - ESSAI apres effacement {"t":3,"icloud":[],"application":0,"page":["donjon-iso-avant-toi []","donjon-jeu-n 1798885493"],"intro":true}
+⚡️  To Native ->  Donjon veille 101156555
+⚡️  TO JS undefined
+fr.donjonvivant.jeu: 4898

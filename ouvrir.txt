@@ -1,0 +1,71 @@
++ xcrun simctl list devices available
+++ xcrun simctl list devices available -j
+++ python3 essais/telephone.py
+Choisi : (True, [27, 2], 'iPhone 18 Pro', 'F852F897-E237-4900-A00E-504F5C61EED1')
++ ID=F852F897-E237-4900-A00E-504F5C61EED1
++ xcrun simctl boot F852F897-E237-4900-A00E-504F5C61EED1
++ xcrun simctl bootstatus F852F897-E237-4900-A00E-504F5C61EED1 -b
++ xcrun simctl install F852F897-E237-4900-A00E-504F5C61EED1 dd/Build/Products/Debug-iphonesimulator/App.app
++ for i in 1 2 3
++ date +%T
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/avant.jpg
++ for i in 1 2 3
++ date +%T
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/avant.jpg
++ for i in 1 2 3
++ date +%T
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/avant.jpg
++ xcrun simctl launch --console-pty F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
+++ seq -w 1 90
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-01.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '01 10:51:59 4'
++ grep -a -q 'apres effacement' vues/console.txt
++ sleep 1
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-02.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '02 10:52:07 5'
++ grep -a -q 'apres effacement' vues/console.txt
++ sleep 1
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-03.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '03 10:52:13 5'
++ grep -a -q 'apres effacement' vues/console.txt
++ sleep 1
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-04.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '04 10:52:32 8'
++ grep -a -q 'apres effacement' vues/console.txt
++ sleep 1
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-05.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '05 10:53:33 15'
++ grep -a -q 'apres effacement' vues/console.txt
++ sleep 1
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-06.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '06 10:54:03 17'
++ grep -a -q 'apres effacement' vues/console.txt
++ sleep 1
++ for i in '$(seq -w 1 90)'
++ xcrun simctl io F852F897-E237-4900-A00E-504F5C61EED1 screenshot --type=jpeg vues/app-07.jpg
+++ date +%T
+++ grep -a -c ESSAI vues/console.txt
++ echo '07 10:54:42 21'
++ grep -a -q 'apres effacement' vues/console.txt
++ break
++ xcrun simctl terminate F852F897-E237-4900-A00E-504F5C61EED1 fr.donjonvivant.jeu
++ '[' true = true ']'
++ exit 0
